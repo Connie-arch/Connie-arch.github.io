@@ -8,13 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  
-  <!-- 引入 PDF.js 核心库，用于移动端和微信端的完美兼容预览 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    // 配置 PDF.js 的 worker 路径
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  </script>
 
   <style>
     /* ================= 莫兰迪绿主题变量 ================= */
@@ -245,7 +238,7 @@
     .edu-header { margin-bottom: 60px; }
     .campus-header { margin-bottom: 35px; }
     .intern-header { margin-bottom: 40px; }
-    .ai-header { margin-bottom: 8px; }
+    .ai-header { margin-bottom: 45px; }
     .skill-header { margin-bottom: 60px; }
 
     /* 左右翻页按钮 */
@@ -756,60 +749,136 @@
       color: #fff;
     }
 
-    /* ================= 新增模块: AI项目 (PDF.js 多端通用渲染容器) ================= */
-    .ai-project-wrapper {
+    /* ================= 模块 5: AI运用 (参考图1对称双手机样机版式) ================= */
+    .ai-showcase-layout {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 1560px;
+      align-items: stretch;
+      justify-content: center;
       width: 100%;
-    }
-
-    .ai-project-card {
-      width: 100%;
-      padding: 20px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ai-project-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid rgba(45, 90, 67, 0.15);
-      padding-bottom: 8px;
-    }
-
-    .ai-project-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--accent-color);
-    }
-
-    .pdf-viewer-container {
-      width: 100%;
+      max-width: 1740px;
+      gap: 32px;
       height: 670px;
-      border-radius: 16px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      background: #ffffff;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      border: 1px solid rgba(45, 90, 67, 0.2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 15px;
-      gap: 15px;
-      position: relative;
-      -webkit-overflow-scrolling: touch;
+      margin-top: 10px;
     }
 
-    .pdf-viewer-container canvas {
-      max-width: 100%;
-      height: auto !important;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      border-radius: 4px;
+    .ai-side-col {
+      flex: 1.15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .ai-text-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--card-glass);
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ai-text-item {
+      font-size: 19.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .ai-text-item strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* 胶囊标题条 */
+    .ai-pill-title {
+      background: linear-gradient(135deg, #2d5a43 0%, #3d7a5b 100%);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 26px 34px;
+      box-shadow: 0 14px 30px rgba(45, 90, 67, 0.25);
+      letter-spacing: 0.5px;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .ai-pill-title:hover {
+      transform: translateY(-4px);
+    }
+
+    /* 左侧标题块：右侧大圆角，呼应图1 */
+    .ai-pill-left {
+      border-radius: 18px 80px 80px 18px;
+    }
+
+    /* 右侧标题块：左侧大圆角，呼应图1 */
+    .ai-pill-right {
+      border-radius: 80px 18px 18px 80px;
+    }
+
+    /* 中间双手机展示区 */
+    .ai-phones-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      flex-shrink: 0;
+    }
+
+    .phone-mockup {
+      position: relative;
+      width: 318px;
+      height: 650px;
+      background: #141a17;
+      border-radius: 48px;
+      padding: 12px;
+      box-shadow: 
+        0 24px 55px rgba(25, 50, 38, 0.28),
+        0 0 0 3px #42544b,
+        inset 0 0 0 2px #000;
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .phone-mockup:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 24px;
+      background: #0d110f;
+      border-radius: 14px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* ================= 模块 6: 技能爱好 ================= */
@@ -1107,7 +1176,7 @@
         <a class="nav-link-item" onclick="goToSlide(1)">教育背景</a>
         <a class="nav-link-item" onclick="goToSlide(2)">校园成就</a>
         <a class="nav-link-item" onclick="goToSlide(3)">实习经历</a>
-        <a class="nav-link-item" onclick="goToSlide(4)">AI产品</a>
+        <a class="nav-link-item" onclick="goToSlide(4)">AI运用</a>
         <a class="nav-link-item" onclick="goToSlide(5)">技能爱好</a>
         <a class="nav-link-item" onclick="goToSlide(6)">联系我</a>
       </nav>
@@ -1404,21 +1473,48 @@
         </div>
       </section>
 
-      <!-- 5. 新增模块: AI项目 (通过 PDF.js 多端画布渲染呈现) -->
+      <!-- 5. AI运用 (双手机对称展示版式) -->
       <section>
         <div class="section-header ai-header">
           <div class="section-slogan-cn">拥抱AI，激发无限可能</div>
           <div class="section-slogan-en">Embrace AI, unlock limitless possibilities</div>
         </div>
-        <div class="ai-project-wrapper">
-          <div class="ai-project-card glass-card">
-            <div class="ai-project-title-row">
-              <span class="ai-project-title">小红书种草SEO词资产管家</span>
+
+        <div class="ai-showcase-layout">
+          <!-- 左侧栏：上文 + 下标题 -->
+          <div class="ai-side-col">
+            <div class="ai-text-list">
+              <div class="ai-text-item"><strong>• 背景：</strong>论文需按多类筛选条件统计上万条区域企业数量，人工点选耗时数周、口径易错，零编程基础又无法自行写脚本。</div>
+              <div class="ai-text-item"><strong>• 目标：</strong>把取数流程沉淀为 WorkBuddy 技能，由 Agent 自动完成批量查询与填表，无需会 Python 或反复操作页面。</div>
+              <div class="ai-text-item"><strong>• 内容：</strong>只需把条件整理成 Excel 配置；因天眼查设有反爬机制，技能用 AI 驱动真实浏览器模拟人工登录与查询，再断点续跑、写表并全量校验。</div>
+              <div class="ai-text-item"><strong>• 价值：</strong>数周工作压缩到几十分钟，上万条数据零误差，换份条件表即可复用，也能分发给他人。</div>
             </div>
-            
-            <!-- PDF.js 多端兼容画布渲染容器 -->
-            <div class="pdf-viewer-container" id="pdfCanvasContainer">
-              <div style="margin: auto; color: var(--text-sub); font-size: 18px;">正在加载 PDF 预览...</div>
+            <div class="ai-pill-title ai-pill-left">天眼查数据爬取SKILL</div>
+          </div>
+
+          <!-- 中间：双手机样机 -->
+          <div class="ai-phones-center">
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <img src="phone1.png" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <img src="phone2.png" alt="小红书种草 SEO 词资产管家Demo" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧栏：上标题 + 下文 -->
+          <div class="ai-side-col">
+            <div class="ai-pill-title ai-pill-right">小红书种草 SEO 词资产管家Demo</div>
+            <div class="ai-text-list">
+              <div class="ai-text-item"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
+              <div class="ai-text-item"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
+              <div class="ai-text-item"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
             </div>
           </div>
         </div>
@@ -1611,45 +1707,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadSectionImages(0);
       loadSectionImages(1);
-      renderPDFWithPDFJS('种草SEO词资产管家.pdf', 'pdfCanvasContainer');
     });
-
-    // 使用 PDF.js 将 PDF 的所有页面渲染为 Canvas 插入到容器中
-    function renderPDFWithPDFJS(url, containerId) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-
-      pdfjsLib.getDocument(url).promise.then(function(pdfDoc) {
-        container.innerHTML = ''; // 清空加载提示
-        const numPages = pdfDoc.numPages;
-
-        for (let pageNum = 1; pageNum <= numPages; pageNum++) {
-          pdfDoc.getPage(pageNum).then(function(page) {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            
-            // 根据容器宽度自动计算适合的缩放比例（默认 63% 效果或自适应宽度）
-            const unscaledViewport = page.getViewport({ scale: 1.5 });
-            const scale = (container.clientWidth - 40) / unscaledViewport.width;
-            const viewport = page.getViewport({ scale: scale > 0 ? scale : 1.2 });
-
-            canvas.height = viewport.height;
-            canvas.width = viewport.width;
-
-            const renderContext = {
-              canvasContext: ctx,
-              viewport: viewport
-            };
-
-            container.appendChild(canvas);
-            page.render(renderContext);
-          });
-        }
-      }).catch(function(error) {
-        console.error('PDF 加载失败:', error);
-        container.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-sub);">PDF 加载失败，<a href="${url}" target="_blank" style="color: var(--accent-color); font-weight: bold;">点击直接下载查看</a></div>`;
-      });
-    }
 
     // 2. 手势及触屏滑动
     let touchStartX = 0;
@@ -1665,7 +1723,7 @@
       if (e.touches.length > 0) return;
       
       const target = e.target;
-      if (target && target.closest && (target.closest('.scroll-content-work-grid') || target.closest('.award-sub-list') || target.closest('.pdf-viewer-container'))) {
+      if (target && target.closest && (target.closest('.scroll-content-work-grid') || target.closest('.award-sub-list'))) {
         const deltaY = Math.abs(e.changedTouches[0].clientY - touchStartY);
         if (deltaY > 30) return;
       }
