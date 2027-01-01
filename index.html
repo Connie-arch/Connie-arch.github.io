@@ -313,7 +313,7 @@
     .edu-header { margin-bottom: 52px; }
     .campus-header { margin-bottom: 30px; }
     .intern-header { margin-bottom: 34px; }
-    .ai-header { margin-bottom: 22px; }
+    .ai-header { margin-bottom: 20px; }
     .design-header { margin-bottom: 14px; }
     .skill-header { margin-bottom: 50px; }
 
@@ -457,24 +457,24 @@
     .intern-download-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 36px; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #234f3a, #3a7357); border-radius: 30px; text-decoration: none; box-shadow: 0 10px 24px rgba(35, 79, 58, 0.26); transition: all 0.3s var(--ease-spring); }
     .intern-download-btn:hover { transform: translateY(-4px) scale(1.03); }
 
-    /* ================= 模块 5: AI运用（中线分割 · 左2列文字+图 · 右2排文字+图） ================= */
+    /* ================= 模块 5: AI运用（中线分割 · 无留白对齐 · 双图完整显示） ================= */
     .ai-split-shell {
       position: relative;
       width: 100%;
       max-width: 1765px;
-      height: 775px;
+      height: 782px;
       border-radius: 38px;
-      padding: 32px 36px;
+      padding: 28px 34px;
       background:
         radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
         radial-gradient(circle at 86% 80%, rgba(154, 208, 178, 0.45) 0%, transparent 48%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(222, 241, 230, 0.54) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
+        linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(222, 241, 230, 0.56) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 30px 76px rgba(24, 58, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(22px);
       display: grid;
       grid-template-columns: 1fr 2px 1fr;
-      gap: 34px;
+      gap: 32px;
       align-items: stretch;
       overflow: hidden;
     }
@@ -484,7 +484,7 @@
       position: relative;
       width: 2px;
       height: 100%;
-      background: linear-gradient(180deg, transparent 0%, rgba(35, 79, 58, 0.36) 22%, rgba(35, 79, 58, 0.55) 50%, rgba(35, 79, 58, 0.36) 78%, transparent 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(35, 79, 58, 0.36) 20%, rgba(35, 79, 58, 0.58) 50%, rgba(35, 79, 58, 0.36) 80%, transparent 100%);
       overflow: visible;
     }
     .ai-divider-pulse {
@@ -492,7 +492,7 @@
       left: -4px;
       top: 0;
       width: 10px;
-      height: 120px;
+      height: 128px;
       border-radius: 999px;
       background: linear-gradient(180deg, transparent, rgba(78, 141, 109, 0.95), transparent);
       animation: dividerFlow 4.2s ease-in-out infinite;
@@ -504,69 +504,48 @@
       100% { top: 82%; opacity: 0; }
     }
 
-    /* 左半区：SKILL 项目（2列：左文字、右图片） */
+    /* 左半区：SKILL 项目（顶部通栏标题 + 下方2列：左文字、右完整图片） */
     .ai-left-skill {
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 22px;
-      height: 100%;
-      align-items: stretch;
-      transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
-    }
-    .ai-left-skill.dimmed { opacity: 0.45; transform: scale(0.99); }
-
-    .ai-skill-text-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    /* 右半区：Demo 项目（2排：上文字、下图片） */
-    .ai-right-demo {
-      display: grid;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: 62px 1fr;
       gap: 18px;
       height: 100%;
       transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
     }
+    .ai-left-skill.dimmed { opacity: 0.45; transform: scale(0.99); }
+
+    .ai-skill-body-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 20px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    /* 右半区：Demo 项目（顶部通栏标题 + 下方2排：上文字、下完整图片） */
+    .ai-right-demo {
+      display: grid;
+      grid-template-rows: 62px auto 1fr;
+      gap: 16px;
+      height: 100%;
+      min-height: 0;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
+    }
     .ai-right-demo.dimmed { opacity: 0.45; transform: scale(0.99); }
-
-    .ai-demo-top-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .ai-section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .ai-meta-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--accent-color);
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(35, 79, 58, 0.16);
-      white-space: nowrap;
-    }
 
     .ai-title-capsule {
       position: relative;
-      flex: 1;
+      width: 100%;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: linear-gradient(135deg, #1f4734 0%, #2e6048 55%, #437c60 100%);
       color: #fff;
-      font-size: 22px;
+      font-size: 23.5px;
       font-weight: 700;
-      padding: 15px 22px;
+      padding: 0 24px;
       border-radius: 20px;
-      text-align: center;
       cursor: pointer;
       transition: all 0.32s var(--ease-spring);
       box-shadow: 0 12px 26px rgba(24, 58, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -588,20 +567,20 @@
       0%, 72% { left: -120%; }
       100% { left: 180%; }
     }
-    .ai-title-capsule:hover { transform: translateY(-3px) scale(1.015); }
+    .ai-title-capsule:hover { transform: translateY(-2px); }
     .ai-title-capsule.active { box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.24), 0 18px 34px rgba(21, 51, 37, 0.34); }
 
     .ai-text-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 244, 0.74) 100%);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 249, 244, 0.76) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.96);
       border-radius: 24px;
-      padding: 18px 20px;
+      padding: 18px;
       box-shadow: 0 14px 34px rgba(24, 58, 42, 0.07);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      flex: 1;
-      justify-content: center;
+      gap: 12px;
+      height: 100%;
+      justify-content: space-between;
     }
 
     .ai-demo-points-grid {
@@ -609,38 +588,45 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       padding: 14px 16px;
+      height: auto;
     }
 
     .ai-point {
-      font-size: 16.5px;
-      line-height: 1.58;
+      font-size: 17.2px;
+      line-height: 1.62;
       color: #21362c;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border-left: 3.5px solid transparent;
-      background: rgba(255, 255, 255, 0.56);
+      padding: 12px 14px;
+      border-radius: 15px;
+      border-left: 4px solid transparent;
+      background: rgba(255, 255, 255, 0.62);
       cursor: pointer;
       transition: all 0.25s var(--ease-spring);
     }
-    .ai-point:hover { background: rgba(255, 255, 255, 0.86); border-left-color: rgba(35, 79, 58, 0.45); transform: translateY(-2px); }
+    .ai-point:hover { background: rgba(255, 255, 255, 0.9); border-left-color: rgba(35, 79, 58, 0.45); transform: translateY(-2px); }
     .ai-point.active {
-      background: linear-gradient(135deg, rgba(35, 79, 58, 0.13), rgba(255, 255, 255, 0.92));
+      background: linear-gradient(135deg, rgba(35, 79, 58, 0.16), rgba(255, 255, 255, 0.96));
       border-left-color: var(--accent-color);
-      box-shadow: 0 6px 18px rgba(35, 79, 58, 0.1);
+      box-shadow: 0 8px 20px rgba(35, 79, 58, 0.13);
+      font-weight: 500;
     }
     .ai-point strong { color: var(--accent-color); }
 
-    /* AI 图片卡片 + 动态扫描线 */
+    /* AI 图片卡片：完整显示不裁切 */
     .ai-media-box {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
       cursor: pointer;
       border: 2.5px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 20px 46px rgba(18, 42, 31, 0.18);
-      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 46px rgba(18, 42, 31, 0.16);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(232, 246, 238, 0.88));
       transition: all 0.36s var(--ease-spring);
       height: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
     }
     .ai-media-box::after {
       content: "";
@@ -648,7 +634,7 @@
       left: 0;
       right: 0;
       height: 46px;
-      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.25), transparent);
       animation: mediaScan 5.2s linear infinite;
       pointer-events: none;
     }
@@ -657,17 +643,20 @@
       100% { top: 112%; }
     }
     .ai-media-box:hover {
-      transform: translateY(-6px) scale(1.015);
-      box-shadow: 0 30px 60px rgba(21, 51, 37, 0.26), 0 0 0 3px #ffffff;
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 28px 56px rgba(21, 51, 37, 0.24), 0 0 0 3px #ffffff;
     }
     .ai-media-box.active {
       box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.38), 0 28px 56px rgba(21, 51, 37, 0.3);
     }
     .ai-media-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       display: block;
+      border-radius: 14px;
     }
     .ai-media-badge {
       position: absolute;
@@ -938,8 +927,8 @@
                 <div class="award-sub-list">
                   <div class="award-sub-item"><span class="date">2025/10</span> 国家奖学金</div>
                   <div class="award-sub-item"><span class="date">2025/10</span> 特等奖学金</div>
+                  <div class="award-sub-item"><span class="date">2025/10</span> 新生一等奖学金</div>
                   <div class="award-sub-item"><span class="date">2024/10</span> 特等奖学金</div>
-                  <div class="award-sub-item"><span class="date">2024/10</span> 新生一等奖学金</div>
                   <div class="award-sub-item"><span class="date">2022/10</span> 三等奖学金</div>
                   <div class="award-sub-item"><span class="date">2021/10</span> 土建学科教育发展基金奖学金</div>
                 </div>
@@ -1049,30 +1038,27 @@
         </div>
       </section>
 
-      <!-- 5. AI运用（中间竖线分割：左 SKILL 2列文字+图，右 Demo 2排文字+图） -->
+      <!-- 5. AI运用 -->
       <section>
         <div class="section-header ai-header reveal-item">
           <div class="section-slogan-cn">拥抱AI，激发无限可能</div>
           <div class="section-slogan-en">Embrace AI, unlock limitless possibilities</div>
         </div>
         <div class="ai-split-shell reveal-item reveal-delay-1">
-          <!-- 左半区：SKILL 项目（分2列：左文字、右图片） -->
+          <!-- 左半区：SKILL 项目（顶部通栏标题 + 下方2列：左文字、右完整图片） -->
           <div class="ai-left-skill" id="aiSkillBlock">
-            <div class="ai-skill-text-col">
-              <div class="ai-section-head">
-                <span class="ai-meta-pill">SKILL · 01</span>
-                <div class="ai-title-capsule" id="aiSkillTitle" onclick="focusAiSide('skill')">天眼查数据爬取SKILL</div>
-              </div>
+            <div class="ai-title-capsule" id="aiSkillTitle" onclick="focusAiSide('skill')">天眼查数据爬取SKILL</div>
+            <div class="ai-skill-body-grid">
               <div class="ai-text-card">
-                <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
                 <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程做成 WorkBuddy 技能，由 Agent 自动批量查询填表，无需 Python 或反复操作页面。</div>
                 <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>条件整理为 Excel 配置；针对天眼查反爬，用 AI 驱动真实浏览器模拟人工登录查询，支持断点续跑、写表与全量校验。</div>
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
+                <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
               </div>
-            </div>
-            <div class="ai-media-box" id="aiSkillMedia" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
-              <img src="phone1.png" alt="天眼查数据爬取SKILL" decoding="async" data-fallback="phone1.jpg" onerror="handleAiImgError(this)" />
-              <span class="ai-media-badge">点击放大</span>
+              <div class="ai-media-box" id="aiSkillMedia" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
+                <img src="phone1.png" alt="天眼查数据爬取SKILL" decoding="async" data-fallback="phone1.jpg" onerror="handleAiImgError(this)" />
+                <span class="ai-media-badge">点击放大</span>
+              </div>
             </div>
           </div>
 
@@ -1081,18 +1067,13 @@
             <div class="ai-divider-pulse"></div>
           </div>
 
-          <!-- 右半区：Demo 项目（分2排：上文字、下图片） -->
+          <!-- 右半区：Demo 项目（顶部通栏标题 + 下方2排：上文字、下完整图片） -->
           <div class="ai-right-demo" id="aiDemoBlock">
-            <div class="ai-demo-top-row">
-              <div class="ai-section-head">
-                <span class="ai-meta-pill">DEMO · 02</span>
-                <div class="ai-title-capsule" id="aiDemoTitle" onclick="focusAiSide('demo')">小红书种草 SEO 词资产管家Demo</div>
-              </div>
-              <div class="ai-text-card ai-demo-points-grid">
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
-              </div>
+            <div class="ai-title-capsule" id="aiDemoTitle" onclick="focusAiSide('demo')">小红书种草 SEO 词资产管家Demo</div>
+            <div class="ai-text-card ai-demo-points-grid">
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
             </div>
             <div class="ai-media-box" id="aiDemoMedia" onclick="openLightbox('phone2.png', '小红书种草 SEO 词资产管家Demo')">
               <img src="phone2.png" alt="小红书种草 SEO 词资产管家Demo" decoding="async" data-fallback="phone2.jpg" onerror="handleAiImgError(this)" />
