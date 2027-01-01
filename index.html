@@ -457,7 +457,7 @@
     .intern-download-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 36px; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #234f3a, #3a7357); border-radius: 30px; text-decoration: none; box-shadow: 0 10px 24px rgba(35, 79, 58, 0.26); transition: all 0.3s var(--ease-spring); }
     .intern-download-btn:hover { transform: translateY(-4px) scale(1.03); }
 
-    /* ================= 模块 5: AI运用（中线分割 · 四项完整显示 · 双图完整显示） ================= */
+    /* ================= 模块 5: AI运用（中线分割 · 四项完整显示 · 双图完整显示 · 纹样补白） ================= */
     .ai-split-shell {
       position: relative;
       width: 100%;
@@ -503,7 +503,7 @@
       100% { top: 82%; opacity: 0; }
     }
 
-    /* 左半区：SKILL 项目（顶部通栏标题 + 下方2列：左文字、右完整图片） */
+    /* 左半区：SKILL 项目 */
     .ai-left-skill {
       display: grid;
       grid-template-rows: 58px minmax(0, 1fr);
@@ -516,13 +516,13 @@
 
     .ai-skill-body-grid {
       display: grid;
-      grid-template-columns: 0.94fr 1.06fr;
+      grid-template-columns: 0.96fr 1.04fr;
       gap: 18px;
       height: 100%;
       min-height: 0;
     }
 
-    /* 右半区：Demo 项目（顶部通栏标题 + 下方2排：上文字、下完整图片） */
+    /* 右半区：Demo 项目 */
     .ai-right-demo {
       display: grid;
       grid-template-rows: 58px auto minmax(0, 1fr);
@@ -571,7 +571,8 @@
     .ai-title-capsule.active { box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.24), 0 18px 34px rgba(21, 51, 37, 0.34); }
 
     .ai-text-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 249, 244, 0.78) 100%);
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 247, 240, 0.82) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.96);
       border-radius: 22px;
       padding: 14px;
@@ -581,7 +582,89 @@
       gap: 10px;
       height: 100%;
       min-height: 0;
-      overflow-y: auto;
+      overflow: hidden;
+    }
+
+    .ai-skill-points-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* 左侧底部排版补白：链路胶囊 + 莫兰迪等高线/叶脉花纹 */
+    .ai-skill-footer-ornament {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(35, 79, 58, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ai-mini-chip {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-color);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(35, 79, 58, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ai-botanical-banner {
+      position: relative;
+      height: 92px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(35, 79, 58, 0.07), rgba(110, 168, 138, 0.14));
+      border: 1px solid rgba(35, 79, 58, 0.12);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    .ai-botanical-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.72;
+      pointer-events: none;
+      animation: contourBreath 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes contourBreath {
+      0% { transform: scale(1) translateY(0px); }
+      100% { transform: scale(1.04) translateY(-3px); }
+    }
+
+    .ai-ornament-caption {
+      position: relative;
+      z-index: 2;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: rgba(35, 79, 58, 0.78);
+    }
+
+    .ai-ornament-dots {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 22px;
+      background-image: radial-gradient(rgba(35, 79, 58, 0.34) 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
     }
 
     .ai-demo-points-grid {
@@ -594,18 +677,18 @@
     }
 
     .ai-point {
-      font-size: 16.2px;
-      line-height: 1.52;
+      font-size: 16px;
+      line-height: 1.5;
       color: #21362c;
       padding: 10px 12px;
       border-radius: 14px;
       border-left: 4px solid transparent;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       cursor: pointer;
       transition: all 0.25s var(--ease-spring);
       flex-shrink: 0;
     }
-    .ai-point:hover { background: rgba(255, 255, 255, 0.92); border-left-color: rgba(35, 79, 58, 0.45); transform: translateY(-1px); }
+    .ai-point:hover { background: rgba(255, 255, 255, 0.94); border-left-color: rgba(35, 79, 58, 0.45); transform: translateY(-1px); }
     .ai-point.active {
       background: linear-gradient(135deg, rgba(35, 79, 58, 0.18), rgba(255, 255, 255, 0.98));
       border-left-color: var(--accent-color);
@@ -1045,15 +1128,37 @@
           <div class="section-slogan-en">Embrace AI, unlock limitless possibilities</div>
         </div>
         <div class="ai-split-shell reveal-item reveal-delay-1">
-          <!-- 左半区：SKILL 项目（顶部通栏标题 + 下方2列：左文字、右完整图片） -->
+          <!-- 左半区：SKILL 项目 -->
           <div class="ai-left-skill" id="aiSkillBlock">
             <div class="ai-title-capsule" id="aiSkillTitle" onclick="focusAiSide('skill')">天眼查数据爬取SKILL</div>
             <div class="ai-skill-body-grid">
               <div class="ai-text-card">
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程做成 WorkBuddy 技能，由 Agent 自动批量查询填表，无需 Python 或反复操作页面。</div>
-                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>条件整理为 Excel 配置；针对天眼查反爬，用 AI 驱动真实浏览器模拟人工登录查询，支持断点续跑、写表与全量校验。</div>
-                <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
+                <div class="ai-skill-points-stack">
+                  <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
+                  <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程做成 WorkBuddy 技能，由 Agent 自动批量查询填表，无需 Python 或反复操作页面。</div>
+                  <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>条件整理为 Excel 配置；针对天眼查反爬，用 AI 驱动真实浏览器模拟人工登录查询，支持断点续跑、写表与全量校验。</div>
+                  <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
+                </div>
+                <div class="ai-skill-footer-ornament">
+                  <div class="ai-chip-row">
+                    <span class="ai-mini-chip">Excel 配置</span>
+                    <span class="ai-mini-chip">真实浏览器</span>
+                    <span class="ai-mini-chip">断点续跑</span>
+                    <span class="ai-mini-chip">全量校验</span>
+                  </div>
+                  <div class="ai-botanical-banner">
+                    <svg class="ai-botanical-svg" viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M-10 86C55 62 92 98 164 68C236 38 286 78 375 44" stroke="#234f3a" stroke-opacity="0.22" stroke-width="1.5"/>
+                      <path d="M-10 98C62 78 108 106 182 82C254 58 304 92 375 68" stroke="#3a7357" stroke-opacity="0.18" stroke-width="1.2"/>
+                      <path d="M24 106C68 58 118 32 178 24" stroke="#234f3a" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 4"/>
+                      <circle cx="178" cy="24" r="3" fill="#234f3a" fill-opacity="0.26"/>
+                      <circle cx="295" cy="54" r="22" stroke="#234f3a" stroke-opacity="0.14" stroke-width="1.2"/>
+                      <circle cx="295" cy="54" r="13" stroke="#3a7357" stroke-opacity="0.18" stroke-width="1"/>
+                    </svg>
+                    <span class="ai-ornament-caption">AGENT WORKFLOW · ZERO ERROR</span>
+                    <span class="ai-ornament-dots"></span>
+                  </div>
+                </div>
               </div>
               <div class="ai-media-box" id="aiSkillMedia" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
                 <img src="phone1.png" alt="天眼查数据爬取SKILL" decoding="async" data-fallback="phone1.jpg" onerror="handleAiImgError(this)" />
@@ -1067,7 +1172,7 @@
             <div class="ai-divider-pulse"></div>
           </div>
 
-          <!-- 右半区：Demo 项目（顶部通栏标题 + 下方2排：上文字、下完整图片） -->
+          <!-- 右半区：Demo 项目 -->
           <div class="ai-right-demo" id="aiDemoBlock">
             <div class="ai-title-capsule" id="aiDemoTitle" onclick="focusAiSide('demo')">小红书种草 SEO 词资产管家Demo</div>
             <div class="ai-text-card ai-demo-points-grid">
