@@ -20,8 +20,8 @@
       --accent-hover: #153325;
       --text-main: #162920;
       --text-sub: #4b695b;
-      --card-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(232, 246, 238, 0.56) 100%);
-      --card-border: rgba(255, 255, 255, 0.88);
+      --card-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(232, 246, 238, 0.58) 100%);
+      --card-border: rgba(255, 255, 255, 0.9);
       --shadow-soft: 0 20px 48px rgba(24, 58, 42, 0.08);
       --shadow-hover: 0 30px 66px rgba(24, 58, 42, 0.16);
       --border-radius: 28px;
@@ -49,15 +49,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      body.custom-cursor-active,
-      body.custom-cursor-active a,
-      body.custom-cursor-active button,
-      body.custom-cursor-active [onclick] {
-        cursor: none;
-      }
-    }
-
     /* 顶部阅读进度条 */
     .top-progress-track {
       position: fixed;
@@ -82,7 +73,7 @@
       100% { background-position: 200% 50%; }
     }
 
-    /* 动态弥散背景 + 交互光斑 */
+    /* 动态弥散背景 */
     .bg-mesh {
       position: fixed;
       inset: 0;
@@ -113,45 +104,7 @@
       pointer-events: none;
     }
 
-    .cursor-aura {
-      position: fixed;
-      width: 440px;
-      height: 440px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(99, 166, 132, 0.16) 0%, rgba(35, 79, 58, 0.04) 45%, transparent 72%);
-      display: none;
-    }
-
-    .cursor-dot {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-color);
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 6px rgba(35, 79, 58, 0.15);
-      transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
-      display: none;
-    }
-
-    .cursor-dot.is-hover {
-      width: 28px;
-      height: 28px;
-      background: rgba(35, 79, 58, 0.2);
-      border: 1.5px solid var(--accent-color);
-      box-shadow: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .cursor-aura, .cursor-dot { display: block; }
-    }
-
-    /* Toast 提示 */
+    /* Toast 提示（仅用于复制/下载等操作反馈） */
     .toast-banner {
       position: fixed;
       top: 126px;
@@ -360,7 +313,7 @@
     .edu-header { margin-bottom: 52px; }
     .campus-header { margin-bottom: 30px; }
     .intern-header { margin-bottom: 34px; }
-    .ai-header { margin-bottom: 26px; }
+    .ai-header { margin-bottom: 22px; }
     .design-header { margin-bottom: 14px; }
     .skill-header { margin-bottom: 50px; }
 
@@ -504,25 +457,25 @@
     .intern-download-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 36px; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #234f3a, #3a7357); border-radius: 30px; text-decoration: none; box-shadow: 0 10px 24px rgba(35, 79, 58, 0.26); transition: all 0.3s var(--ease-spring); }
     .intern-download-btn:hover { transform: translateY(-4px) scale(1.03); }
 
-    /* ================= 模块 5: AI运用（高定呼吸感双轨剧场） ================= */
+    /* ================= 模块 5: AI运用（适配 phone1竖图 + phone2横图 的非对称双轨舞台） ================= */
     .ai-stage-shell {
       position: relative;
       width: 100%;
-      max-width: 1760px;
-      height: 750px;
+      max-width: 1765px;
+      height: 775px;
       border-radius: 38px;
-      padding: 28px 34px;
+      padding: 26px 32px;
       background:
-        radial-gradient(circle at 14% 22%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
-        radial-gradient(circle at 86% 78%, rgba(164, 212, 186, 0.42) 0%, transparent 48%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(224, 241, 231, 0.48) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 28px 72px rgba(24, 58, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(154, 208, 178, 0.45) 0%, transparent 48%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(222, 241, 230, 0.52) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 30px 76px rgba(24, 58, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(22px);
-      display: flex;
+      display: grid;
+      grid-template-columns: 440px 1fr 440px;
+      gap: 26px;
       align-items: center;
-      justify-content: space-between;
-      gap: 28px;
       overflow: hidden;
     }
 
@@ -530,9 +483,9 @@
       content: "AI LAB";
       position: absolute;
       right: 34px;
-      top: 12px;
+      top: 8px;
       font-family: 'Poppins', sans-serif;
-      font-size: 92px;
+      font-size: 96px;
       font-weight: 700;
       letter-spacing: 6px;
       color: rgba(35, 79, 58, 0.055);
@@ -543,8 +496,6 @@
     .ai-col {
       position: relative;
       z-index: 2;
-      flex: 1;
-      max-width: 472px;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -552,7 +503,7 @@
       gap: 16px;
       transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
     }
-    .ai-col.dimmed { opacity: 0.48; transform: scale(0.985); }
+    .ai-col.dimmed { opacity: 0.46; transform: scale(0.985); }
 
     .ai-meta-pill {
       align-self: flex-start;
@@ -562,15 +513,15 @@
       font-weight: 700;
       letter-spacing: 0.8px;
       color: var(--accent-color);
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid rgba(35, 79, 58, 0.16);
     }
 
     .ai-text-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(240, 249, 244, 0.68) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 244, 0.72) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
       border-radius: 26px;
-      padding: 22px 24px;
+      padding: 22px 22px;
       box-shadow: 0 16px 38px rgba(24, 58, 42, 0.07);
       display: flex;
       flex-direction: column;
@@ -578,8 +529,8 @@
     }
 
     .ai-point {
-      font-size: 17.8px;
-      line-height: 1.6;
+      font-size: 17.5px;
+      line-height: 1.62;
       color: #21362c;
       padding: 10px 14px;
       border-radius: 14px;
@@ -587,9 +538,9 @@
       cursor: pointer;
       transition: all 0.25s var(--ease-spring);
     }
-    .ai-point:hover { background: rgba(255, 255, 255, 0.72); border-left-color: rgba(35, 79, 58, 0.4); }
+    .ai-point:hover { background: rgba(255, 255, 255, 0.75); border-left-color: rgba(35, 79, 58, 0.42); }
     .ai-point.active {
-      background: linear-gradient(135deg, rgba(35, 79, 58, 0.12), rgba(255, 255, 255, 0.85));
+      background: linear-gradient(135deg, rgba(35, 79, 58, 0.12), rgba(255, 255, 255, 0.88));
       border-left-color: var(--accent-color);
       transform: translateX(5px);
       box-shadow: 0 6px 18px rgba(35, 79, 58, 0.08);
@@ -600,9 +551,9 @@
       position: relative;
       background: linear-gradient(135deg, #1f4734 0%, #2e6048 55%, #437c60 100%);
       color: #fff;
-      font-size: 24.5px;
+      font-size: 23.5px;
       font-weight: 700;
-      padding: 20px 26px;
+      padding: 18px 24px;
       border-radius: 24px;
       text-align: center;
       cursor: pointer;
@@ -613,34 +564,78 @@
     .ai-title-capsule:hover { transform: translateY(-4px) scale(1.015); }
     .ai-title-capsule.active { box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.22), 0 20px 38px rgba(21, 51, 37, 0.35); }
 
-    .ai-phones-pair {
+    /* 中央双比例展示区：上横图 phone2.jpg + 下竖图 phone1.jpg 错落叠层 */
+    .ai-showcase-center {
       position: relative;
       z-index: 2;
+      height: 100%;
       display: flex;
+      flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 24px;
-      flex-shrink: 0;
+      gap: 20px;
     }
 
-    .ai-raw-phone {
+    .ai-shot-card {
       position: relative;
-      width: 316px;
-      height: 668px;
-      border-radius: 30px;
+      border-radius: 26px;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 24px 54px rgba(18, 42, 31, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.92);
-      transition: all 0.38s var(--ease-spring);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 22px 52px rgba(18, 42, 31, 0.18);
+      transition: all 0.36s var(--ease-spring);
+      background: #ffffff;
     }
-    .ai-raw-phone:first-child { transform: translateY(-10px); }
-    .ai-raw-phone:last-child { transform: translateY(10px); }
-    .ai-raw-phone:hover { transform: translateY(-18px) scale(1.022); box-shadow: 0 34px 66px rgba(21, 51, 37, 0.28), 0 0 0 3px #ffffff; }
-    .ai-raw-phone.active { transform: translateY(-14px) scale(1.03); box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.4), 0 32px 64px rgba(21, 51, 37, 0.34); }
-    .ai-raw-phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ai-zoom-badge { position: absolute; right: 16px; bottom: 16px; padding: 7px 14px; border-radius: 999px; background: rgba(21, 51, 37, 0.86); color: #fff; font-size: 13.5px; font-weight: 600; backdrop-filter: blur(6px); opacity: 0; transform: translateY(6px); transition: all 0.25s ease; }
-    .ai-raw-phone:hover .ai-zoom-badge { opacity: 1; transform: translateY(0); }
 
-    /* ================= 模块 6: 美工作品（21张斜切错落立体画墙） ================= */
+    .ai-shot-card.landscape {
+      width: 760px;
+      height: 368px;
+      transform: translateX(18px);
+    }
+
+    .ai-shot-card.portrait {
+      width: 455px;
+      height: 318px;
+      transform: translateX(-48px);
+    }
+
+    .ai-shot-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 32px 66px rgba(21, 51, 37, 0.28), 0 0 0 3px #ffffff;
+      z-index: 10;
+    }
+    .ai-shot-card.active {
+      box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.38), 0 30px 62px rgba(21, 51, 37, 0.32);
+      z-index: 10;
+    }
+
+    .ai-shot-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ai-shot-chip {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(21, 51, 37, 0.86);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      opacity: 0.92;
+      transition: all 0.25s ease;
+    }
+    .ai-shot-card:hover .ai-shot-chip {
+      background: #153325;
+      transform: translateY(-2px);
+    }
+
+    /* ================= 模块 6: 美工作品（21张斜切错落立体画墙，无图名角标） ================= */
     .design-canvas-frame {
       position: relative; width: 100%; max-width: 1720px; height: 745px; border-radius: 34px; overflow: hidden;
       background:
@@ -668,9 +663,7 @@
       z-index: var(--z, 5);
     }
     .design-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .design-tile-tag { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(20, 44, 32, 0.82); opacity: 0; transition: all 0.25s ease; }
     .design-tile:hover { z-index: 60 !important; transform: translate(-50%, -58%) rotate(0deg) skewX(0deg) scale(1.15); box-shadow: 0 28px 56px rgba(8, 20, 14, 0.6), 0 0 0 3px #fff; }
-    .design-tile:hover .design-tile-tag { opacity: 1; }
 
     .design-canvas-frame.grid-mode .design-collage-stage { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; padding: 34px 38px 34px 510px; align-items: center; }
     .design-canvas-frame.grid-mode .design-tile { position: relative; left: auto; top: auto; width: 100%; height: 196px; transform: none; }
@@ -730,15 +723,13 @@
     .lightbox-close:hover { background: var(--accent-hover); }
   </style>
 </head>
-<body class="custom-cursor-active">
+<body>
 
   <audio id="bgMusic" src="music.mp3" loop></audio>
 
   <div class="top-progress-track"><div class="top-progress-bar" id="topProgressBar"></div></div>
   <div class="bg-mesh"></div>
   <div class="bg-pattern"></div>
-  <div class="cursor-aura" id="cursorAura"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
   <div class="toast-banner" id="toastBanner"></div>
 
   <!-- 图片放大预览弹窗 -->
@@ -1010,7 +1001,7 @@
         </div>
       </section>
 
-      <!-- 5. AI运用 -->
+      <!-- 5. AI运用（适配 phone2横版 + phone1竖版 的双比例舞台） -->
       <section>
         <div class="section-header ai-header reveal-item">
           <div class="section-slogan-cn">拥抱AI，激发无限可能</div>
@@ -1020,22 +1011,22 @@
           <div class="ai-col" id="aiLeftCol">
             <span class="ai-meta-pill">AGENT AUTOMATION · 01</span>
             <div class="ai-text-card">
-              <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类筛选条件统计上万条区域企业数量，人工点选耗时数周、口径易错，零编程基础又无法自行写脚本。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程沉淀为 WorkBuddy 技能，由 Agent 自动完成批量查询与填表，无需会 Python 或反复操作页面。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>只需把条件整理成 Excel 配置；因天眼查设有反爬机制，技能用 AI 驱动真实浏览器模拟人工登录与查询，再断点续跑、写表并全量校验。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作压缩到几十分钟，上万条数据零误差，换份条件表即可复用，也能分发给他人。</div>
+              <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程做成 WorkBuddy 技能，由 Agent 自动批量查询填表，无需 Python 或反复操作页面。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>条件整理为 Excel 配置；针对天眼查反爬，用 AI 驱动真实浏览器模拟人工登录查询，支持断点续跑、写表与全量校验。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
             </div>
             <div class="ai-title-capsule" id="aiLeftTitle" onclick="focusAiProject('left')">天眼查数据爬取SKILL</div>
           </div>
 
-          <div class="ai-phones-pair">
-            <div class="ai-raw-phone" id="aiPhone1" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
-              <img src="phone1.png" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
-              <span class="ai-zoom-badge">点击放大</span>
+          <div class="ai-showcase-center">
+            <div class="ai-shot-card landscape" id="aiShot2" onclick="openLightbox('phone2.jpg', '小红书种草 SEO 词资产管家Demo')">
+              <img src="phone2.jpg" alt="小红书种草 SEO 词资产管家Demo" loading="lazy" decoding="async" />
+              <span class="ai-shot-chip">SEO 词资产管家 · 点击放大</span>
             </div>
-            <div class="ai-raw-phone" id="aiPhone2" onclick="openLightbox('phone2.png', '小红书种草 SEO 词资产管家Demo')">
-              <img src="phone2.png" alt="小红书种草 SEO 词资产管家Demo" loading="lazy" decoding="async" />
-              <span class="ai-zoom-badge">点击放大</span>
+            <div class="ai-shot-card portrait" id="aiShot1" onclick="openLightbox('phone1.jpg', '天眼查数据爬取SKILL')">
+              <img src="phone1.jpg" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
+              <span class="ai-shot-chip">天眼查取数面板 · 点击放大</span>
             </div>
           </div>
 
@@ -1185,22 +1176,8 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    // 光标跟随 + 卡片微光扫过 + 美工作品视差
-    const cursorAura = document.getElementById('cursorAura');
-    const cursorDot = document.getElementById('cursorDot');
-    let pointerX = window.innerWidth / 2;
-    let pointerY = window.innerHeight / 2;
-    let auraX = pointerX, auraY = pointerY;
-
+    // 卡片微光扫过 + 美工作品视差
     document.addEventListener('mousemove', (e) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      cursorDot.style.left = `${pointerX}px`;
-      cursorDot.style.top = `${pointerY}px`;
-
-      const interactive = e.target.closest('a, button, .nav-link-item, .glass-card, .ai-title-capsule, .ai-raw-phone, .design-tile, .flip-card, .music-btn, .nav-arrow');
-      cursorDot.classList.toggle('is-hover', Boolean(interactive));
-
       const card = e.target.closest('.glass-card');
       if (card) {
         const rect = card.getBoundingClientRect();
@@ -1217,15 +1194,6 @@
         stage.style.transform = `translate3d(${-nx * 24}px, ${-ny * 18}px, 0)`;
       }
     });
-
-    function animateCursorAura() {
-      auraX += (pointerX - auraX) * 0.12;
-      auraY += (pointerY - auraY) * 0.12;
-      cursorAura.style.left = `${auraX}px`;
-      cursorAura.style.top = `${auraY}px`;
-      requestAnimationFrame(animateCursorAura);
-    }
-    requestAnimationFrame(animateCursorAura);
 
     // 8 页滑动、导航胶囊与进度条同步
     let currentSlide = 0;
@@ -1282,16 +1250,16 @@
       const rightCol = document.getElementById('aiRightCol');
       const leftTitle = document.getElementById('aiLeftTitle');
       const rightTitle = document.getElementById('aiRightTitle');
-      const phone1 = document.getElementById('aiPhone1');
-      const phone2 = document.getElementById('aiPhone2');
+      const shot1 = document.getElementById('aiShot1');
+      const shot2 = document.getElementById('aiShot2');
 
       activeAiSide = activeAiSide === side ? null : side;
       leftCol.classList.toggle('dimmed', activeAiSide === 'right');
       rightCol.classList.toggle('dimmed', activeAiSide === 'left');
       leftTitle.classList.toggle('active', activeAiSide === 'left');
       rightTitle.classList.toggle('active', activeAiSide === 'right');
-      phone1.classList.toggle('active', activeAiSide === 'left');
-      phone2.classList.toggle('active', activeAiSide === 'right');
+      shot1.classList.toggle('active', activeAiSide === 'left');
+      shot2.classList.toggle('active', activeAiSide === 'right');
     }
 
     function highlightPoint(el) {
@@ -1301,7 +1269,7 @@
       el.classList.add('active');
     }
 
-    // 美工作品 21 张图错落布局（p1.jpg ~ p21.jpg）
+    // 美工作品 21 张图错落布局（p1.jpg ~ p21.jpg，无图名角标）
     const designLayoutSpec = [
       { x: 635,  y: 112, w: 156, h: 205, r: -18, sk: 10, z: 3 },
       { x: 838,  y: 118, w: 160, h: 210, r: -18, sk: 10, z: 4 },
@@ -1343,7 +1311,7 @@
         tile.style.setProperty('--r', `${cfg.r}deg`);
         tile.style.setProperty('--sk', `${cfg.sk}deg`);
         tile.style.setProperty('--z', cfg.z);
-        tile.innerHTML = `<img src="p${num}.jpg" alt="美工作品 p${num}" loading="lazy" decoding="async" /><span class="design-tile-tag">p${num}.jpg</span>`;
+        tile.innerHTML = `<img src="p${num}.jpg" alt="美工作品" loading="lazy" decoding="async" />`;
         tile.onclick = () => openDesignGallery(idx);
         stage.appendChild(tile);
       });
@@ -1374,7 +1342,7 @@
       document.getElementById('lightboxPrev').style.display = 'inline-block';
       document.getElementById('lightboxNext').style.display = 'inline-block';
       document.getElementById('lightboxImg').src = `p${num}.jpg`;
-      document.getElementById('lightboxCaption').textContent = `美工作品 · p${num}.jpg (${num} / 21)`;
+      document.getElementById('lightboxCaption').textContent = `美工作品 (${num} / 21)`;
       document.getElementById('imgLightbox').classList.add('open');
     }
     function stepGallery(delta) { if (galleryIndex !== -1) openDesignGallery(galleryIndex + delta); }
@@ -1419,24 +1387,21 @@
         musicBtn.textContent = '🎵';
         musicBtn.classList.remove('paused-state');
         musicBtn.classList.add('playing');
-        showToast('背景音乐已开启');
       } else {
         bgMusic.pause();
         musicBtn.textContent = '▶';
         musicBtn.classList.add('paused-state');
         musicBtn.classList.remove('playing');
-        showToast('背景音乐已暂停');
       }
     }
 
-    // 人像动效暂停
+    // 人像动效暂停（无提示文字）
     let photoPauseTimer = null;
     function pausePhotoAnimation() {
       const wrapper = document.getElementById('photoWrapper');
       wrapper.classList.add('paused');
       clearTimeout(photoPauseTimer);
       photoPauseTimer = setTimeout(() => wrapper.classList.remove('paused'), 5000);
-      showToast('已暂停浮动 5 秒');
     }
 
     // 打字效果
@@ -1476,7 +1441,7 @@
     }
     typeContact();
 
-    // 塔罗牌随机抽卡
+    // 塔罗牌随机抽卡（无提示文字）
     const personalityItems = ['ENFP', 'Ownership', '强沟通', '终身学习', '超强执行力', '不断攀登', '情绪稳定', '活力热情', '多线程协调'];
     const skillsItems = ['AI技能', '数据分析', '物料设计', '文案撰写'];
     const lastDrawn = { personality: null, skills: null };
@@ -1518,7 +1483,6 @@
 
       pickedCard.style.transform = `translateY(-150px) scale(1.1) rotate(${(Math.random() * 14 - 7).toFixed(1)}deg)`;
       pickedCard.style.zIndex = 99;
-      showToast(`随机抽到：${label}`);
 
       setTimeout(() => {
         container.appendChild(pickedCard);
