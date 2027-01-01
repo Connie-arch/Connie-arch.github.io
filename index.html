@@ -97,12 +97,12 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 100px);
-      max-width: 1700px;
+      max-width: 1740px;
       height: 85px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 36px;
+      padding: 0 34px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(230, 245, 236, 0.82) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -131,7 +131,7 @@
 
     nav {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: linear-gradient(135deg, rgba(235, 243, 238, 0.8), rgba(215, 235, 222, 0.6));
       padding: 5px;
       border-radius: 40px;
@@ -140,13 +140,14 @@
     .nav-link-item {
       text-decoration: none;
       color: var(--text-sub);
-      font-size: 19px;
+      font-size: 18.2px;
       font-weight: 500;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 26px;
       transition: all 0.3s ease;
       cursor: pointer;
       display: inline-block;
+      white-space: nowrap;
     }
 
     .nav-link-item:hover {
@@ -191,9 +192,9 @@
       color: #ffffff;
     }
 
-    /* 横向翻页 */
+    /* 横向翻页：共 8 页 */
     .slider-container {
-      width: calc(var(--base-width) * 7);
+      width: calc(var(--base-width) * 8);
       height: 100%;
       display: flex;
       transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
@@ -239,6 +240,7 @@
     .campus-header { margin-bottom: 35px; }
     .intern-header { margin-bottom: 40px; }
     .ai-header { margin-bottom: 34px; }
+    .design-header { margin-bottom: 18px; }
     .skill-header { margin-bottom: 60px; }
 
     /* 左右翻页按钮 */
@@ -749,7 +751,7 @@
       color: #fff;
     }
 
-    /* ================= 模块 5: AI运用 (紧凑版式 + 交互) ================= */
+    /* ================= 模块 5: AI运用 ================= */
     .ai-layout-compact {
       display: flex;
       align-items: center;
@@ -771,9 +773,7 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .ai-col.dimmed {
-      opacity: 0.58;
-    }
+    .ai-col.dimmed { opacity: 0.58; }
 
     .ai-text-card {
       background: rgba(255, 255, 255, 0.92);
@@ -810,10 +810,7 @@
       transform: translateX(4px);
     }
 
-    .ai-point strong {
-      color: var(--accent-color);
-      font-weight: 700;
-    }
+    .ai-point strong { color: var(--accent-color); font-weight: 700; }
 
     .ai-title-capsule {
       background: linear-gradient(135deg, #2d5a43 0%, #3b7357 100%);
@@ -841,7 +838,6 @@
       box-shadow: 0 0 0 4px rgba(45, 90, 67, 0.22), 0 18px 34px rgba(30, 63, 46, 0.35);
     }
 
-    /* 中间双图：无黑色手机框 */
     .ai-phones-pair {
       display: flex;
       align-items: center;
@@ -902,11 +898,187 @@
       transform: translateY(0);
     }
 
+    /* ================= 模块 6: 美工作品 (参考斜切错落卡片墙 + 莫兰迪绿主题) ================= */
+    .design-canvas-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1720px;
+      height: 755px;
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 72%, rgba(45, 90, 67, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(164, 208, 183, 0.55) 0%, transparent 52%),
+        linear-gradient(135deg, #214433 0%, #2d5a43 46%, #3f7559 100%);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 28px 66px rgba(30, 63, 46, 0.28);
+    }
+
+    /* 左下角艺术文案区 */
+    .design-corner-copy {
+      position: absolute;
+      left: 52px;
+      bottom: 46px;
+      z-index: 25;
+      max-width: 470px;
+      pointer-events: auto;
+    }
+
+    .design-en-display {
+      font-family: 'Poppins', sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: 2px;
+      color: rgba(235, 248, 240, 0.28);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .design-cn-heading {
+      font-size: 62px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: -18px;
+      margin-bottom: 18px;
+      letter-spacing: 4px;
+      text-shadow: 0 8px 24px rgba(12, 28, 20, 0.45);
+    }
+
+    .design-poem {
+      font-size: 20.5px;
+      line-height: 1.75;
+      color: rgba(242, 250, 245, 0.94);
+      padding-left: 16px;
+      border-left: 3.5px solid rgba(198, 232, 212, 0.85);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .design-controls {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .design-action-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .design-action-btn:hover,
+    .design-action-btn.active {
+      background: #ffffff;
+      color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* 19张图斜切错落舞台 */
+    .design-collage-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    .design-tile {
+      position: absolute;
+      width: var(--w, 165px);
+      height: var(--h, 225px);
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: #1a3326;
+      transform: translate(-50%, -50%) rotate(var(--r, -16deg)) skewX(var(--sk, 10deg)) translateZ(0);
+      box-shadow:
+        -12px 18px 32px rgba(10, 24, 17, 0.42),
+        0 6px 14px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease, z-index 0s;
+      z-index: var(--z, 5);
+    }
+
+    .design-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .design-tile-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(20, 44, 32, 0.78);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+
+    .design-tile:hover {
+      z-index: 60 !important;
+      transform: translate(-50%, -58%) rotate(0deg) skewX(0deg) scale(1.14) translateZ(40px);
+      box-shadow:
+        0 28px 54px rgba(10, 24, 17, 0.58),
+        0 0 0 3px rgba(255, 255, 255, 0.92);
+    }
+
+    .design-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    .design-tile:hover .design-tile-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 整齐检阅模式（交互切换） */
+    .design-canvas-frame.grid-mode .design-collage-stage {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      padding: 34px 38px 34px 510px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .design-canvas-frame.grid-mode .design-tile {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: 196px;
+      transform: none;
+      box-shadow: 0 12px 24px rgba(12, 28, 20, 0.32);
+    }
+
+    .design-canvas-frame.grid-mode .design-tile:hover {
+      transform: translateY(-6px) scale(1.05);
+    }
+
     /* 图片放大预览弹窗 */
     .img-lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(16, 31, 24, 0.76);
+      background: rgba(16, 31, 24, 0.78);
       backdrop-filter: blur(10px);
       z-index: 9999;
       display: none;
@@ -915,9 +1087,7 @@
       padding: 36px;
     }
 
-    .img-lightbox.open {
-      display: flex;
-    }
+    .img-lightbox.open { display: flex; }
 
     .lightbox-panel {
       position: relative;
@@ -935,7 +1105,7 @@
 
     .lightbox-panel img {
       max-width: 82vw;
-      max-height: 76vh;
+      max-height: 75vh;
       object-fit: contain;
       border-radius: 16px;
       display: block;
@@ -946,17 +1116,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       padding: 2px 8px;
       color: var(--text-main);
       font-size: 18px;
       font-weight: 700;
     }
 
+    .lightbox-actions {
+      display: flex;
+      gap: 10px;
+    }
+
     .lightbox-close {
       border: none;
       background: var(--accent-color);
       color: #fff;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       padding: 8px 18px;
       border-radius: 999px;
@@ -964,11 +1140,9 @@
       transition: background 0.2s ease;
     }
 
-    .lightbox-close:hover {
-      background: var(--accent-hover);
-    }
+    .lightbox-close:hover { background: var(--accent-hover); }
 
-    /* ================= 模块 6: 技能爱好 ================= */
+    /* ================= 模块 7: 技能爱好 ================= */
     .skill-layout-container {
       display: flex;
       gap: 36px;
@@ -1104,7 +1278,7 @@
     .carousel img.active { opacity: 1; }
     .hobby-title { padding: 12px; font-size: 22.1px; font-weight: 700; color: var(--text-main); background: rgba(255, 255, 255, 0.6); }
 
-    /* ================= 模块 7: 联系我 ================= */
+    /* ================= 模块 8: 联系我 ================= */
     .contact-wrapper {
       position: relative;
       max-width: 1235px;
@@ -1203,9 +1377,7 @@
       transform-style: preserve-3d;
     }
 
-    .flip-card:hover .flip-card-inner {
-      transform: translateY(-5px);
-    }
+    .flip-card:hover .flip-card-inner { transform: translateY(-5px); }
     .flip-card.flipped .flip-card-inner { transform: rotateY(180deg) translateY(-5px); }
 
     .flip-front, .flip-back {
@@ -1249,13 +1421,17 @@
   <div class="bg-mesh"></div>
   <div class="bg-pattern"></div>
 
-  <!-- 图片放大预览弹窗 -->
+  <!-- 图片放大预览弹窗（支持上一张/下一张） -->
   <div class="img-lightbox" id="imgLightbox" onclick="closeLightbox(event)">
     <div class="lightbox-panel" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" alt="预览大图" />
       <div class="lightbox-footer">
         <span id="lightboxCaption"></span>
-        <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+        <div class="lightbox-actions">
+          <button class="lightbox-close" id="lightboxPrev" onclick="stepGallery(-1)" style="display:none;">上一张</button>
+          <button class="lightbox-close" id="lightboxNext" onclick="stepGallery(1)" style="display:none;">下一张</button>
+          <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1275,8 +1451,9 @@
         <a class="nav-link-item" onclick="goToSlide(2)">校园成就</a>
         <a class="nav-link-item" onclick="goToSlide(3)">实习经历</a>
         <a class="nav-link-item" onclick="goToSlide(4)">AI运用</a>
-        <a class="nav-link-item" onclick="goToSlide(5)">技能爱好</a>
-        <a class="nav-link-item" onclick="goToSlide(6)">联系我</a>
+        <a class="nav-link-item" onclick="goToSlide(5)">美工作品</a>
+        <a class="nav-link-item" onclick="goToSlide(6)">技能爱好</a>
+        <a class="nav-link-item" onclick="goToSlide(7)">联系我</a>
       </nav>
       <div class="music-btn paused-state" id="musicBtn" onclick="toggleMusic()" title="播放/暂停背景音乐">▶</div>
     </header>
@@ -1369,7 +1546,6 @@
           <div class="section-slogan-en">Ascend at my own pace, one steady step at a time</div>
         </div>
         <div class="campus-grid">
-          <!-- 论文 1 -->
           <div class="paper-item-card glass-card">
             <div>
               <div class="paper-header-row">
@@ -1384,7 +1560,6 @@
             <a href="paper1.pdf" download>下载论文 PDF &#10515;</a>
           </div>
 
-          <!-- 论文 2 -->
           <div class="paper-item-card glass-card">
             <div>
               <div class="paper-header-row">
@@ -1399,7 +1574,6 @@
             <a href="paper2.pdf" download>下载论文 PDF &#10515;</a>
           </div>
 
-          <!-- 学生工作 -->
           <div class="scroll-card-box glass-card">
             <div class="box-header-row">
               <h4>学生工作</h4>
@@ -1419,14 +1593,12 @@
             </div>
           </div>
 
-          <!-- 荣誉成就 -->
           <div class="scroll-card-box glass-card">
             <div class="box-header-row">
               <h4>荣誉成就</h4>
               <span class="sub-tip">可上下滑动</span>
             </div>
             <div class="award-triple-container">
-              <!-- 奖学金列 -->
               <div class="award-sub-card">
                 <h5>奖学金</h5>
                 <div class="award-sub-list">
@@ -1439,7 +1611,6 @@
                 </div>
               </div>
 
-              <!-- 荣誉表彰列 -->
               <div class="award-sub-card">
                 <h5>荣誉表彰</h5>
                 <div class="award-sub-list">
@@ -1458,7 +1629,6 @@
                 </div>
               </div>
 
-              <!-- 科研竞赛列 -->
               <div class="award-sub-card">
                 <h5>科研竞赛</h5>
                 <div class="award-sub-list">
@@ -1579,7 +1749,6 @@
         </div>
 
         <div class="ai-layout-compact">
-          <!-- 左列：4条正文 + 标题胶囊 -->
           <div class="ai-col" id="aiLeftCol">
             <div class="ai-text-card">
               <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类筛选条件统计上万条区域企业数量，人工点选耗时数周、口径易错，零编程基础又无法自行写脚本。</div>
@@ -1592,7 +1761,6 @@
             </div>
           </div>
 
-          <!-- 中间：双原图（无黑色手机框） -->
           <div class="ai-phones-pair">
             <div class="ai-raw-phone" id="aiPhone1" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
               <img src="phone1.png" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
@@ -1604,7 +1772,6 @@
             </div>
           </div>
 
-          <!-- 右列：标题胶囊 + 3条正文 -->
           <div class="ai-col" id="aiRightCol">
             <div class="ai-title-capsule" id="aiRightTitle" onclick="focusAiProject('right')" title="点击联动高亮右侧项目与 phone2.png">
               小红书种草 SEO 词资产管家Demo
@@ -1618,7 +1785,35 @@
         </div>
       </section>
 
-      <!-- 6. 技能爱好 -->
+      <!-- 6. 新增模块: 美工作品 (19张图斜切错落立体卡片墙) -->
+      <section>
+        <div class="section-header design-header">
+          <div class="section-slogan-cn">视觉叙事，美工作品集</div>
+          <div class="section-slogan-en">Visual Storytelling &amp; Graphic Works</div>
+        </div>
+
+        <div class="design-canvas-frame" id="designCanvasFrame">
+          <div class="design-collage-stage" id="designCollageStage"></div>
+
+          <!-- 左下角文案区 -->
+          <div class="design-corner-copy">
+            <div class="design-en-display">VISUAL</div>
+            <h3 class="design-cn-heading">美工作品</h3>
+            <p class="design-poem">
+              以像素为墨，以审美为尺。<br>
+              在克制的留白与光影层次间，<br>
+              让每一次传播都更有温度与辨识度。
+            </p>
+            <div class="design-controls">
+              <button class="design-action-btn active" id="btnCollageMode" onclick="setDesignMode('collage')">错落画墙</button>
+              <button class="design-action-btn" id="btnGridMode" onclick="setDesignMode('grid')">整齐检阅</button>
+              <button class="design-action-btn" onclick="openDesignGallery(0)">大图轮播</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 技能爱好 -->
       <section>
         <div class="section-header skill-header">
           <div class="section-slogan-cn">底色多元，热爱不息</div>
@@ -1678,7 +1873,7 @@
         </div>
       </section>
 
-      <!-- 7. 联系我 -->
+      <!-- 8. 联系我 -->
       <section>
         <div class="contact-wrapper">
           <div class="art-bg-decoration">
@@ -1745,9 +1940,9 @@
     window.addEventListener('orientationchange', handleResize);
     document.addEventListener('DOMContentLoaded', handleResize);
 
-    // 1. 全屏横向滑动与导航完全同步逻辑
+    // 1. 全屏横向滑动与导航完全同步逻辑（8 页）
     let currentSlide = 0;
-    const totalSlides = 7;
+    const totalSlides = 8;
     const slider = document.getElementById('slider');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -1805,9 +2000,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadSectionImages(0);
       loadSectionImages(1);
+      initDesignCollage();
     });
 
-    // AI运用模块交互：联动高亮与大图预览
+    // AI运用模块交互
     let activeAiSide = null;
 
     function focusAiProject(side) {
@@ -1837,24 +2033,110 @@
       el.classList.add('active');
     }
 
+    // 美工作品 19 张图错落坐标配置（参考示例图留出左下角文案空间）
+    const designLayoutSpec = [
+      // 第 1 斜排（靠右上方）
+      { x: 635,  y: 120, w: 162, h: 215, r: -18, sk: 10, z: 3 },
+      { x: 845,  y: 125, w: 166, h: 220, r: -18, sk: 10, z: 4 },
+      { x: 1055, y: 130, w: 164, h: 218, r: -18, sk: 10, z: 4 },
+      { x: 1265, y: 135, w: 166, h: 220, r: -18, sk: 10, z: 5 },
+      { x: 1475, y: 140, w: 168, h: 222, r: -18, sk: 10, z: 6 },
+      { x: 1645, y: 165, w: 158, h: 210, r: -18, sk: 10, z: 5 },
+      // 第 2 斜排（中上）
+      { x: 545,  y: 345, w: 166, h: 222, r: -18, sk: 10, z: 6 },
+      { x: 755,  y: 350, w: 172, h: 228, r: -18, sk: 10, z: 7 },
+      { x: 965,  y: 355, w: 174, h: 232, r: -18, sk: 10, z: 8 },
+      { x: 1175, y: 360, w: 174, h: 230, r: -18, sk: 10, z: 8 },
+      { x: 1385, y: 365, w: 170, h: 226, r: -18, sk: 10, z: 7 },
+      { x: 1595, y: 375, w: 166, h: 222, r: -18, sk: 10, z: 6 },
+      // 第 3 斜排（中下，避让左下文案区）
+      { x: 675,  y: 575, w: 172, h: 226, r: -18, sk: 10, z: 9 },
+      { x: 885,  y: 580, w: 176, h: 232, r: -18, sk: 10, z: 10 },
+      { x: 1095, y: 585, w: 176, h: 232, r: -18, sk: 10, z: 10 },
+      { x: 1305, y: 590, w: 172, h: 228, r: -18, sk: 10, z: 9 },
+      { x: 1515, y: 598, w: 168, h: 224, r: -18, sk: 10, z: 8 },
+      // 第 4 斜排（底部收尾）
+      { x: 1005, y: 735, w: 174, h: 175, r: -18, sk: 10, z: 7 },
+      { x: 1235, y: 740, w: 176, h: 175, r: -18, sk: 10, z: 7 }
+    ];
+
+    function initDesignCollage() {
+      const stage = document.getElementById('designCollageStage');
+      if (!stage) return;
+      stage.innerHTML = '';
+
+      designLayoutSpec.forEach((cfg, idx) => {
+        const num = idx + 1;
+        const src = `p${num}.jpg`;
+        const tile = document.createElement('div');
+        tile.className = 'design-tile';
+        tile.style.setProperty('--x', `${cfg.x}px`);
+        tile.style.setProperty('--y', `${cfg.y}px`);
+        tile.style.setProperty('--w', `${cfg.w}px`);
+        tile.style.setProperty('--h', `${cfg.h}px`);
+        tile.style.setProperty('--r', `${cfg.r}deg`);
+        tile.style.setProperty('--sk', `${cfg.sk}deg`);
+        tile.style.setProperty('--z', cfg.z);
+
+        tile.innerHTML = `
+          <img src="${src}" alt="美工作品 p${num}" loading="lazy" decoding="async" />
+          <span class="design-tile-tag">p${num}.jpg</span>
+        `;
+        tile.onclick = () => openDesignGallery(idx);
+        stage.appendChild(tile);
+      });
+    }
+
+    function setDesignMode(mode) {
+      const frame = document.getElementById('designCanvasFrame');
+      const btnCollage = document.getElementById('btnCollageMode');
+      const btnGrid = document.getElementById('btnGridMode');
+      const isGrid = mode === 'grid';
+      frame.classList.toggle('grid-mode', isGrid);
+      btnCollage.classList.toggle('active', !isGrid);
+      btnGrid.classList.toggle('active', isGrid);
+    }
+
+    // 灯箱预览（支持美工作品 19 张连续翻页）
+    let galleryIndex = -1;
+
     function openLightbox(src, caption) {
+      galleryIndex = -1;
+      document.getElementById('lightboxPrev').style.display = 'none';
+      document.getElementById('lightboxNext').style.display = 'none';
       const lightbox = document.getElementById('imgLightbox');
-      const img = document.getElementById('lightboxImg');
-      const cap = document.getElementById('lightboxCaption');
-      img.src = src;
-      cap.textContent = caption || '';
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
       lightbox.classList.add('open');
+    }
+
+    function openDesignGallery(index) {
+      galleryIndex = (index + 19) % 19;
+      const num = galleryIndex + 1;
+      document.getElementById('lightboxPrev').style.display = 'inline-block';
+      document.getElementById('lightboxNext').style.display = 'inline-block';
+      document.getElementById('lightboxImg').src = `p${num}.jpg`;
+      document.getElementById('lightboxCaption').textContent = `美工作品 · p${num}.jpg (${num} / 19)`;
+      document.getElementById('imgLightbox').classList.add('open');
+    }
+
+    function stepGallery(delta) {
+      if (galleryIndex === -1) return;
+      openDesignGallery(galleryIndex + delta);
     }
 
     function closeLightbox(event) {
       if (event && event.target !== event.currentTarget) return;
+      galleryIndex = -1;
       document.getElementById('imgLightbox').classList.remove('open');
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.getElementById('imgLightbox').classList.remove('open');
-      }
+      const lightbox = document.getElementById('imgLightbox');
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && galleryIndex !== -1) stepGallery(-1);
+      if (e.key === 'ArrowRight' && galleryIndex !== -1) stepGallery(1);
     });
 
     // 2. 手势及触屏滑动
