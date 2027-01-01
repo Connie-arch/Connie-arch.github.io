@@ -238,7 +238,7 @@
     .edu-header { margin-bottom: 60px; }
     .campus-header { margin-bottom: 35px; }
     .intern-header { margin-bottom: 40px; }
-    .ai-header { margin-bottom: 45px; }
+    .ai-header { margin-bottom: 34px; }
     .skill-header { margin-bottom: 60px; }
 
     /* 左右翻页按钮 */
@@ -749,136 +749,223 @@
       color: #fff;
     }
 
-    /* ================= 模块 5: AI运用 (参考图1对称双手机样机版式) ================= */
-    .ai-showcase-layout {
+    /* ================= 模块 5: AI运用 (紧凑版式 + 交互) ================= */
+    .ai-layout-compact {
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: center;
+      gap: 24px;
       width: 100%;
-      max-width: 1740px;
-      gap: 32px;
-      height: 670px;
-      margin-top: 10px;
+      max-width: 1760px;
+      height: 700px;
     }
 
-    .ai-side-col {
-      flex: 1.15;
+    .ai-col {
+      flex: 1;
+      max-width: 470px;
+      height: 676px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 0;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .ai-text-list {
+    .ai-col.dimmed {
+      opacity: 0.58;
+    }
+
+    .ai-text-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 30px rgba(45, 90, 67, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      background: var(--card-glass);
-      border: 1.5px solid var(--card-border);
-      border-radius: 22px;
-      padding: 26px 28px;
+      gap: 10px;
       backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-soft);
     }
 
-    .ai-text-item {
-      font-size: 19.5px;
+    .ai-point {
+      font-size: 18px;
       line-height: 1.55;
-      color: var(--text-main);
-      text-align: left;
+      color: #263930;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border-left: 3.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
-    .ai-text-item strong {
+    .ai-point:hover {
+      background: rgba(45, 90, 67, 0.06);
+      border-left-color: rgba(45, 90, 67, 0.45);
+    }
+
+    .ai-point.active {
+      background: linear-gradient(135deg, rgba(45, 90, 67, 0.12), rgba(225, 242, 232, 0.7));
+      border-left-color: var(--accent-color);
+      color: var(--text-main);
+      transform: translateX(4px);
+    }
+
+    .ai-point strong {
       color: var(--accent-color);
       font-weight: 700;
     }
 
-    /* 胶囊标题条 */
-    .ai-pill-title {
-      background: linear-gradient(135deg, #2d5a43 0%, #3d7a5b 100%);
+    .ai-title-capsule {
+      background: linear-gradient(135deg, #2d5a43 0%, #3b7357 100%);
       color: #ffffff;
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 700;
-      padding: 26px 34px;
-      box-shadow: 0 14px 30px rgba(45, 90, 67, 0.25);
-      letter-spacing: 0.5px;
-      line-height: 1.35;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 20px 26px;
+      border-radius: 22px;
       text-align: center;
-      transition: transform 0.3s ease;
+      line-height: 1.35;
+      box-shadow: 0 12px 26px rgba(45, 90, 67, 0.22);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
     }
 
-    .ai-pill-title:hover {
-      transform: translateY(-4px);
+    .ai-title-capsule:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 16px 32px rgba(45, 90, 67, 0.32);
     }
 
-    /* 左侧标题块：右侧大圆角，呼应图1 */
-    .ai-pill-left {
-      border-radius: 18px 80px 80px 18px;
+    .ai-title-capsule.active {
+      background: linear-gradient(135deg, #1e3f2e 0%, #2d5a43 100%);
+      box-shadow: 0 0 0 4px rgba(45, 90, 67, 0.22), 0 18px 34px rgba(30, 63, 46, 0.35);
     }
 
-    /* 右侧标题块：左侧大圆角，呼应图1 */
-    .ai-pill-right {
-      border-radius: 80px 18px 18px 80px;
-    }
-
-    /* 中间双手机展示区 */
-    .ai-phones-center {
+    /* 中间双图：无黑色手机框 */
+    .ai-phones-pair {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 34px;
+      gap: 22px;
       flex-shrink: 0;
     }
 
-    .phone-mockup {
+    .ai-raw-phone {
       position: relative;
-      width: 318px;
-      height: 650px;
-      background: #141a17;
-      border-radius: 48px;
-      padding: 12px;
-      box-shadow: 
-        0 24px 55px rgba(25, 50, 38, 0.28),
-        0 0 0 3px #42544b,
-        inset 0 0 0 2px #000;
-      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    .phone-mockup:hover {
-      transform: translateY(-10px) scale(1.02);
-    }
-
-    .phone-notch {
-      position: absolute;
-      top: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96px;
-      height: 24px;
-      background: #0d110f;
-      border-radius: 14px;
-      z-index: 10;
-    }
-
-    .phone-screen {
-      width: 100%;
-      height: 100%;
-      border-radius: 36px;
+      width: 320px;
+      height: 676px;
+      border-radius: 26px;
       overflow: hidden;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 18px 42px rgba(31, 51, 41, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.7);
+      transition: all 0.32s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
-    .phone-screen img {
+    .ai-raw-phone:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 26px 52px rgba(45, 90, 67, 0.26);
+    }
+
+    .ai-raw-phone.active {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 0 4px rgba(45, 90, 67, 0.35), 0 28px 56px rgba(45, 90, 67, 0.32);
+    }
+
+    .ai-raw-phone img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .ai-zoom-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(30, 63, 46, 0.82);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .ai-raw-phone:hover .ai-zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 图片放大预览弹窗 */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 31, 24, 0.76);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-panel img {
+      max-width: 82vw;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .lightbox-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 8px;
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .lightbox-close {
+      border: none;
+      background: var(--accent-color);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent-hover);
     }
 
     /* ================= 模块 6: 技能爱好 ================= */
@@ -1161,6 +1248,17 @@
   <!-- 动态弥散渐变背景 + 底纹 Pattern -->
   <div class="bg-mesh"></div>
   <div class="bg-pattern"></div>
+
+  <!-- 图片放大预览弹窗 -->
+  <div class="img-lightbox" id="imgLightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-panel" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="预览大图" />
+      <div class="lightbox-footer">
+        <span id="lightboxCaption"></span>
+        <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 视口自适应外层容器 -->
   <div class="app-viewport" id="appViewport">
@@ -1473,48 +1571,48 @@
         </div>
       </section>
 
-      <!-- 5. AI运用 (双手机对称展示版式) -->
+      <!-- 5. AI运用 -->
       <section>
         <div class="section-header ai-header">
           <div class="section-slogan-cn">拥抱AI，激发无限可能</div>
           <div class="section-slogan-en">Embrace AI, unlock limitless possibilities</div>
         </div>
 
-        <div class="ai-showcase-layout">
-          <!-- 左侧栏：上文 + 下标题 -->
-          <div class="ai-side-col">
-            <div class="ai-text-list">
-              <div class="ai-text-item"><strong>• 背景：</strong>论文需按多类筛选条件统计上万条区域企业数量，人工点选耗时数周、口径易错，零编程基础又无法自行写脚本。</div>
-              <div class="ai-text-item"><strong>• 目标：</strong>把取数流程沉淀为 WorkBuddy 技能，由 Agent 自动完成批量查询与填表，无需会 Python 或反复操作页面。</div>
-              <div class="ai-text-item"><strong>• 内容：</strong>只需把条件整理成 Excel 配置；因天眼查设有反爬机制，技能用 AI 驱动真实浏览器模拟人工登录与查询，再断点续跑、写表并全量校验。</div>
-              <div class="ai-text-item"><strong>• 价值：</strong>数周工作压缩到几十分钟，上万条数据零误差，换份条件表即可复用，也能分发给他人。</div>
+        <div class="ai-layout-compact">
+          <!-- 左列：4条正文 + 标题胶囊 -->
+          <div class="ai-col" id="aiLeftCol">
+            <div class="ai-text-card">
+              <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类筛选条件统计上万条区域企业数量，人工点选耗时数周、口径易错，零编程基础又无法自行写脚本。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程沉淀为 WorkBuddy 技能，由 Agent 自动完成批量查询与填表，无需会 Python 或反复操作页面。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>只需把条件整理成 Excel 配置；因天眼查设有反爬机制，技能用 AI 驱动真实浏览器模拟人工登录与查询，再断点续跑、写表并全量校验。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作压缩到几十分钟，上万条数据零误差，换份条件表即可复用，也能分发给他人。</div>
             </div>
-            <div class="ai-pill-title ai-pill-left">天眼查数据爬取SKILL</div>
-          </div>
-
-          <!-- 中间：双手机样机 -->
-          <div class="ai-phones-center">
-            <div class="phone-mockup">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <img src="phone1.png" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
-              </div>
-            </div>
-            <div class="phone-mockup">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <img src="phone2.png" alt="小红书种草 SEO 词资产管家Demo" loading="lazy" decoding="async" />
-              </div>
+            <div class="ai-title-capsule" id="aiLeftTitle" onclick="focusAiProject('left')" title="点击联动高亮左侧项目与 phone1.png">
+              天眼查数据爬取SKILL
             </div>
           </div>
 
-          <!-- 右侧栏：上标题 + 下文 -->
-          <div class="ai-side-col">
-            <div class="ai-pill-title ai-pill-right">小红书种草 SEO 词资产管家Demo</div>
-            <div class="ai-text-list">
-              <div class="ai-text-item"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
-              <div class="ai-text-item"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
-              <div class="ai-text-item"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
+          <!-- 中间：双原图（无黑色手机框） -->
+          <div class="ai-phones-pair">
+            <div class="ai-raw-phone" id="aiPhone1" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
+              <img src="phone1.png" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
+              <span class="ai-zoom-badge">点击放大</span>
+            </div>
+            <div class="ai-raw-phone" id="aiPhone2" onclick="openLightbox('phone2.png', '小红书种草 SEO 词资产管家Demo')">
+              <img src="phone2.png" alt="小红书种草 SEO 词资产管家Demo" loading="lazy" decoding="async" />
+              <span class="ai-zoom-badge">点击放大</span>
+            </div>
+          </div>
+
+          <!-- 右列：标题胶囊 + 3条正文 -->
+          <div class="ai-col" id="aiRightCol">
+            <div class="ai-title-capsule" id="aiRightTitle" onclick="focusAiProject('right')" title="点击联动高亮右侧项目与 phone2.png">
+              小红书种草 SEO 词资产管家Demo
+            </div>
+            <div class="ai-text-card">
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
+              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
             </div>
           </div>
         </div>
@@ -1707,6 +1805,56 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadSectionImages(0);
       loadSectionImages(1);
+    });
+
+    // AI运用模块交互：联动高亮与大图预览
+    let activeAiSide = null;
+
+    function focusAiProject(side) {
+      const leftCol = document.getElementById('aiLeftCol');
+      const rightCol = document.getElementById('aiRightCol');
+      const leftTitle = document.getElementById('aiLeftTitle');
+      const rightTitle = document.getElementById('aiRightTitle');
+      const phone1 = document.getElementById('aiPhone1');
+      const phone2 = document.getElementById('aiPhone2');
+
+      activeAiSide = (activeAiSide === side) ? null : side;
+
+      leftCol.classList.toggle('dimmed', activeAiSide === 'right');
+      rightCol.classList.toggle('dimmed', activeAiSide === 'left');
+
+      leftTitle.classList.toggle('active', activeAiSide === 'left');
+      rightTitle.classList.toggle('active', activeAiSide === 'right');
+
+      phone1.classList.toggle('active', activeAiSide === 'left');
+      phone2.classList.toggle('active', activeAiSide === 'right');
+    }
+
+    function highlightPoint(el) {
+      const card = el.closest('.ai-text-card');
+      if (!card) return;
+      card.querySelectorAll('.ai-point').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function openLightbox(src, caption) {
+      const lightbox = document.getElementById('imgLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cap = document.getElementById('lightboxCaption');
+      img.src = src;
+      cap.textContent = caption || '';
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('imgLightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('imgLightbox').classList.remove('open');
+      }
     });
 
     // 2. 手势及触屏滑动
