@@ -104,7 +104,7 @@
       pointer-events: none;
     }
 
-    /* Toast 提示（仅用于复制/下载等操作反馈） */
+    /* Toast 提示 */
     .toast-banner {
       position: fixed;
       top: 126px;
@@ -457,182 +457,230 @@
     .intern-download-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 36px; font-size: 22px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #234f3a, #3a7357); border-radius: 30px; text-decoration: none; box-shadow: 0 10px 24px rgba(35, 79, 58, 0.26); transition: all 0.3s var(--ease-spring); }
     .intern-download-btn:hover { transform: translateY(-4px) scale(1.03); }
 
-    /* ================= 模块 5: AI运用（适配 phone1竖图 + phone2横图 的非对称双轨舞台） ================= */
-    .ai-stage-shell {
+    /* ================= 模块 5: AI运用（中线分割 · 左2列文字+图 · 右2排文字+图） ================= */
+    .ai-split-shell {
       position: relative;
       width: 100%;
       max-width: 1765px;
       height: 775px;
       border-radius: 38px;
-      padding: 26px 32px;
+      padding: 32px 36px;
       background:
-        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(154, 208, 178, 0.45) 0%, transparent 48%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(222, 241, 230, 0.52) 100%);
+        radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
+        radial-gradient(circle at 86% 80%, rgba(154, 208, 178, 0.45) 0%, transparent 48%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(222, 241, 230, 0.54) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.94);
       box-shadow: 0 30px 76px rgba(24, 58, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(22px);
       display: grid;
-      grid-template-columns: 440px 1fr 440px;
-      gap: 26px;
-      align-items: center;
+      grid-template-columns: 1fr 2px 1fr;
+      gap: 34px;
+      align-items: stretch;
       overflow: hidden;
     }
 
-    .ai-stage-shell::before {
-      content: "AI LAB";
+    /* 中间动态竖线分割 */
+    .ai-center-divider {
+      position: relative;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent 0%, rgba(35, 79, 58, 0.36) 22%, rgba(35, 79, 58, 0.55) 50%, rgba(35, 79, 58, 0.36) 78%, transparent 100%);
+      overflow: visible;
+    }
+    .ai-divider-pulse {
       position: absolute;
-      right: 34px;
-      top: 8px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 96px;
-      font-weight: 700;
-      letter-spacing: 6px;
-      color: rgba(35, 79, 58, 0.055);
-      pointer-events: none;
-      user-select: none;
+      left: -4px;
+      top: 0;
+      width: 10px;
+      height: 120px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, transparent, rgba(78, 141, 109, 0.95), transparent);
+      animation: dividerFlow 4.2s ease-in-out infinite;
+    }
+    @keyframes dividerFlow {
+      0% { top: 4%; opacity: 0; }
+      18% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { top: 82%; opacity: 0; }
     }
 
-    .ai-col {
-      position: relative;
-      z-index: 2;
+    /* 左半区：SKILL 项目（2列：左文字、右图片） */
+    .ai-left-skill {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 22px;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 16px;
+      align-items: stretch;
       transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
     }
-    .ai-col.dimmed { opacity: 0.46; transform: scale(0.985); }
+    .ai-left-skill.dimmed { opacity: 0.45; transform: scale(0.99); }
+
+    .ai-skill-text-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* 右半区：Demo 项目（2排：上文字、下图片） */
+    .ai-right-demo {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 18px;
+      height: 100%;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
+    }
+    .ai-right-demo.dimmed { opacity: 0.45; transform: scale(0.99); }
+
+    .ai-demo-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
     .ai-meta-pill {
-      align-self: flex-start;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 700;
       letter-spacing: 0.8px;
       color: var(--accent-color);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(35, 79, 58, 0.16);
+      white-space: nowrap;
     }
-
-    .ai-text-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 244, 0.72) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
-      border-radius: 26px;
-      padding: 22px 22px;
-      box-shadow: 0 16px 38px rgba(24, 58, 42, 0.07);
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .ai-point {
-      font-size: 17.5px;
-      line-height: 1.62;
-      color: #21362c;
-      padding: 10px 14px;
-      border-radius: 14px;
-      border-left: 3.5px solid transparent;
-      cursor: pointer;
-      transition: all 0.25s var(--ease-spring);
-    }
-    .ai-point:hover { background: rgba(255, 255, 255, 0.75); border-left-color: rgba(35, 79, 58, 0.42); }
-    .ai-point.active {
-      background: linear-gradient(135deg, rgba(35, 79, 58, 0.12), rgba(255, 255, 255, 0.88));
-      border-left-color: var(--accent-color);
-      transform: translateX(5px);
-      box-shadow: 0 6px 18px rgba(35, 79, 58, 0.08);
-    }
-    .ai-point strong { color: var(--accent-color); }
 
     .ai-title-capsule {
       position: relative;
+      flex: 1;
       background: linear-gradient(135deg, #1f4734 0%, #2e6048 55%, #437c60 100%);
       color: #fff;
-      font-size: 23.5px;
+      font-size: 22px;
       font-weight: 700;
-      padding: 18px 24px;
-      border-radius: 24px;
+      padding: 15px 22px;
+      border-radius: 20px;
       text-align: center;
       cursor: pointer;
       transition: all 0.32s var(--ease-spring);
-      box-shadow: 0 14px 30px rgba(24, 58, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 26px rgba(24, 58, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.25);
+      overflow: hidden;
     }
-    .ai-title-capsule:hover { transform: translateY(-4px) scale(1.015); }
-    .ai-title-capsule.active { box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.22), 0 20px 38px rgba(21, 51, 37, 0.35); }
-
-    /* 中央双比例展示区：上横图 phone2.jpg + 下竖图 phone1.jpg 错落叠层 */
-    .ai-showcase-center {
-      position: relative;
-      z-index: 2;
+    .ai-title-capsule::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
       height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      animation: capsuleShine 5.5s ease-in-out infinite;
+    }
+    @keyframes capsuleShine {
+      0%, 72% { left: -120%; }
+      100% { left: 180%; }
+    }
+    .ai-title-capsule:hover { transform: translateY(-3px) scale(1.015); }
+    .ai-title-capsule.active { box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.24), 0 18px 34px rgba(21, 51, 37, 0.34); }
+
+    .ai-text-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 244, 0.74) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 34px rgba(24, 58, 42, 0.07);
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      flex: 1;
       justify-content: center;
-      align-items: center;
-      gap: 20px;
     }
 
-    .ai-shot-card {
+    .ai-demo-points-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .ai-point {
+      font-size: 16.5px;
+      line-height: 1.58;
+      color: #21362c;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border-left: 3.5px solid transparent;
+      background: rgba(255, 255, 255, 0.56);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-spring);
+    }
+    .ai-point:hover { background: rgba(255, 255, 255, 0.86); border-left-color: rgba(35, 79, 58, 0.45); transform: translateY(-2px); }
+    .ai-point.active {
+      background: linear-gradient(135deg, rgba(35, 79, 58, 0.13), rgba(255, 255, 255, 0.92));
+      border-left-color: var(--accent-color);
+      box-shadow: 0 6px 18px rgba(35, 79, 58, 0.1);
+    }
+    .ai-point strong { color: var(--accent-color); }
+
+    /* AI 图片卡片 + 动态扫描线 */
+    .ai-media-box {
       position: relative;
-      border-radius: 26px;
+      border-radius: 24px;
       overflow: hidden;
       cursor: pointer;
       border: 2.5px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 22px 52px rgba(18, 42, 31, 0.18);
+      box-shadow: 0 20px 46px rgba(18, 42, 31, 0.18);
+      background: rgba(255, 255, 255, 0.92);
       transition: all 0.36s var(--ease-spring);
-      background: #ffffff;
+      height: 100%;
     }
-
-    .ai-shot-card.landscape {
-      width: 760px;
-      height: 368px;
-      transform: translateX(18px);
+    .ai-media-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      animation: mediaScan 5.2s linear infinite;
+      pointer-events: none;
     }
-
-    .ai-shot-card.portrait {
-      width: 455px;
-      height: 318px;
-      transform: translateX(-48px);
+    @keyframes mediaScan {
+      0% { top: -18%; }
+      100% { top: 112%; }
     }
-
-    .ai-shot-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 32px 66px rgba(21, 51, 37, 0.28), 0 0 0 3px #ffffff;
-      z-index: 10;
+    .ai-media-box:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 30px 60px rgba(21, 51, 37, 0.26), 0 0 0 3px #ffffff;
     }
-    .ai-shot-card.active {
-      box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.38), 0 30px 62px rgba(21, 51, 37, 0.32);
-      z-index: 10;
+    .ai-media-box.active {
+      box-shadow: 0 0 0 4px rgba(35, 79, 58, 0.38), 0 28px 56px rgba(21, 51, 37, 0.3);
     }
-
-    .ai-shot-card img {
+    .ai-media-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .ai-shot-chip {
+    .ai-media-badge {
       position: absolute;
-      left: 16px;
+      right: 14px;
       bottom: 14px;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(21, 51, 37, 0.86);
-      color: #ffffff;
-      font-size: 13.5px;
+      color: #fff;
+      font-size: 13px;
       font-weight: 600;
       backdrop-filter: blur(6px);
-      opacity: 0.92;
-      transition: all 0.25s ease;
-    }
-    .ai-shot-card:hover .ai-shot-chip {
-      background: #153325;
-      transform: translateY(-2px);
+      z-index: 2;
     }
 
     /* ================= 模块 6: 美工作品（21张斜切错落立体画墙，无图名角标） ================= */
@@ -811,7 +859,7 @@
         </div>
         <div class="edu-container reveal-item reveal-delay-1">
           <div class="edu-card glass-card">
-            <img src="school1.jpg" alt="西安交通大学" loading="lazy" decoding="async" />
+            <img src="school1.jpg" alt="西安交通大学" decoding="async" />
             <div class="edu-card-body">
               <div class="edu-school-row"><span class="school">西安交通大学</span><span class="date">2024.09 - 2027.06</span></div>
               <div class="college">公共政策与管理学院</div>
@@ -820,7 +868,7 @@
             </div>
           </div>
           <div class="edu-card glass-card">
-            <img src="school2.jpg" alt="西安交通大学" loading="lazy" decoding="async" />
+            <img src="school2.jpg" alt="西安交通大学" decoding="async" />
             <div class="edu-card-body">
               <div class="edu-school-row"><span class="school">西安交通大学</span><span class="date">2020.09 - 2024.06</span></div>
               <div class="college">人居环境与建筑工程学院</div>
@@ -829,7 +877,7 @@
             </div>
           </div>
           <div class="edu-card glass-card">
-            <img src="school3.jpg" alt="西安交通大学" loading="lazy" decoding="async" />
+            <img src="school3.jpg" alt="西安交通大学" decoding="async" />
             <div class="edu-card-body">
               <div class="edu-school-row"><span class="school">西安交通大学</span><span class="date">2020.09 - 2024.06</span></div>
               <div class="college">经济与金融学院</div>
@@ -870,16 +918,16 @@
           <div class="scroll-card-box glass-card">
             <div class="box-header-row"><h4>学生工作</h4><span class="sub-tip">可上下滑动</span></div>
             <div class="scroll-content-work-grid">
-              <div class="work-item-row"><img src="page1.jpg" loading="lazy" decoding="async" /><div class="info"><h5>学生通讯社社长</h5><span>2025.09 - 2026.06</span></div></div>
-              <div class="work-item-row"><img src="page2.jpg" loading="lazy" decoding="async" /><div class="info"><h5>公管学院纪律委员</h5><span>2025.09 - 2026.06</span></div></div>
-              <div class="work-item-row"><img src="page3.jpg" loading="lazy" decoding="async" /><div class="info"><h5>党委研工部兼职辅导员</h5><span>2025.03 - 2025.07</span></div></div>
-              <div class="work-item-row"><img src="page4.jpg" loading="lazy" decoding="async" /><div class="info"><h5>本科生核心标杆课助教</h5><span>2024.09 - 2024.12</span></div></div>
-              <div class="work-item-row"><img src="page5.jpg" loading="lazy" decoding="async" /><div class="info"><h5>人居文治彭康本科生党支部组织委员</h5><span>2023.09 - 2024.06</span></div></div>
-              <div class="work-item-row"><img src="page6.jpg" loading="lazy" decoding="async" /><div class="info"><h5>实践教学中心助管</h5><span>2024.03 - 2024.06</span></div></div>
-              <div class="work-item-row"><img src="page7.jpg" loading="lazy" decoding="async" /><div class="info"><h5>团委社会实践指导中心副主任</h5><span>2022.09 - 2023.06</span></div></div>
-              <div class="work-item-row"><img src="page8.jpg" loading="lazy" decoding="async" /><div class="info"><h5>健身舞蹈协会部长</h5><span>2022.09 - 2023.06</span></div></div>
-              <div class="work-item-row"><img src="page9.jpg" loading="lazy" decoding="async" /><div class="info"><h5>彭康书院团委实践中心部长</h5><span>2021.09 - 2022.06</span></div></div>
-              <div class="work-item-row"><img src="page10.jpg" loading="lazy" decoding="async" /><div class="info"><h5>智慧人居003班班长</h5><span>2020.09 - 2021.06</span></div></div>
+              <div class="work-item-row"><img src="page1.jpg" decoding="async" /><div class="info"><h5>学生通讯社社长</h5><span>2025.09 - 2026.06</span></div></div>
+              <div class="work-item-row"><img src="page2.jpg" decoding="async" /><div class="info"><h5>公管学院纪律委员</h5><span>2025.09 - 2026.06</span></div></div>
+              <div class="work-item-row"><img src="page3.jpg" decoding="async" /><div class="info"><h5>党委研工部兼职辅导员</h5><span>2025.03 - 2025.07</span></div></div>
+              <div class="work-item-row"><img src="page4.jpg" decoding="async" /><div class="info"><h5>本科生核心标杆课助教</h5><span>2024.09 - 2024.12</span></div></div>
+              <div class="work-item-row"><img src="page5.jpg" decoding="async" /><div class="info"><h5>人居文治彭康本科生党支部组织委员</h5><span>2023.09 - 2024.06</span></div></div>
+              <div class="work-item-row"><img src="page6.jpg" decoding="async" /><div class="info"><h5>实践教学中心助管</h5><span>2024.03 - 2024.06</span></div></div>
+              <div class="work-item-row"><img src="page7.jpg" decoding="async" /><div class="info"><h5>团委社会实践指导中心副主任</h5><span>2022.09 - 2023.06</span></div></div>
+              <div class="work-item-row"><img src="page8.jpg" decoding="async" /><div class="info"><h5>健身舞蹈协会部长</h5><span>2022.09 - 2023.06</span></div></div>
+              <div class="work-item-row"><img src="page9.jpg" decoding="async" /><div class="info"><h5>彭康书院团委实践中心部长</h5><span>2021.09 - 2022.06</span></div></div>
+              <div class="work-item-row"><img src="page10.jpg" decoding="async" /><div class="info"><h5>智慧人居003班班长</h5><span>2020.09 - 2021.06</span></div></div>
             </div>
           </div>
           <div class="scroll-card-box glass-card">
@@ -890,8 +938,8 @@
                 <div class="award-sub-list">
                   <div class="award-sub-item"><span class="date">2025/10</span> 国家奖学金</div>
                   <div class="award-sub-item"><span class="date">2025/10</span> 特等奖学金</div>
-                  <div class="award-sub-item"><span class="date">2025/10</span> 新生一等奖学金</div>
                   <div class="award-sub-item"><span class="date">2024/10</span> 特等奖学金</div>
+                  <div class="award-sub-item"><span class="date">2024/10</span> 新生一等奖学金</div>
                   <div class="award-sub-item"><span class="date">2022/10</span> 三等奖学金</div>
                   <div class="award-sub-item"><span class="date">2021/10</span> 土建学科教育发展基金奖学金</div>
                 </div>
@@ -960,7 +1008,7 @@
         <div class="intern-wrapper reveal-item reveal-delay-1">
           <div class="intern-container">
             <div class="intern-card glass-card">
-              <img src="bytedance.jpg" alt="字节跳动" loading="lazy" decoding="async" />
+              <img src="bytedance.jpg" alt="字节跳动" decoding="async" />
               <div class="intern-body">
                 <div class="intern-header-row"><h3>字节跳动</h3><span class="intern-date">2026.01 - 2026.06</span></div>
                 <div class="intern-dept-post-row"><span>抖音电商食品生鲜行业</span><span>行业运营实习生（策略）</span></div>
@@ -973,7 +1021,7 @@
               </div>
             </div>
             <div class="intern-card glass-card">
-              <img src="dewu.jpg" alt="得物" loading="lazy" decoding="async" />
+              <img src="dewu.jpg" alt="得物" decoding="async" />
               <div class="intern-body">
                 <div class="intern-header-row"><h3>得物</h3><span class="intern-date">2025.08 - 2025.11</span></div>
                 <div class="intern-dept-post-row"><span>潮流生活业务部家居行业</span><span>行业运营实习生（新商）</span></div>
@@ -985,7 +1033,7 @@
               </div>
             </div>
             <div class="intern-card glass-card">
-              <img src="pingan.jpg" alt="平安银行" loading="lazy" decoding="async" />
+              <img src="pingan.jpg" alt="平安银行" decoding="async" />
               <div class="intern-body">
                 <div class="intern-header-row"><h3>平安银行</h3><span class="intern-date">2023.04 - 2023.07</span></div>
                 <div class="intern-dept-post-row"><span>基础零售部</span><span>销售运营实习生</span></div>
@@ -1001,42 +1049,54 @@
         </div>
       </section>
 
-      <!-- 5. AI运用（适配 phone2横版 + phone1竖版 的双比例舞台） -->
+      <!-- 5. AI运用（中间竖线分割：左 SKILL 2列文字+图，右 Demo 2排文字+图） -->
       <section>
         <div class="section-header ai-header reveal-item">
           <div class="section-slogan-cn">拥抱AI，激发无限可能</div>
           <div class="section-slogan-en">Embrace AI, unlock limitless possibilities</div>
         </div>
-        <div class="ai-stage-shell reveal-item reveal-delay-1">
-          <div class="ai-col" id="aiLeftCol">
-            <span class="ai-meta-pill">AGENT AUTOMATION · 01</span>
-            <div class="ai-text-card">
-              <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程做成 WorkBuddy 技能，由 Agent 自动批量查询填表，无需 Python 或反复操作页面。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>条件整理为 Excel 配置；针对天眼查反爬，用 AI 驱动真实浏览器模拟人工登录查询，支持断点续跑、写表与全量校验。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
+        <div class="ai-split-shell reveal-item reveal-delay-1">
+          <!-- 左半区：SKILL 项目（分2列：左文字、右图片） -->
+          <div class="ai-left-skill" id="aiSkillBlock">
+            <div class="ai-skill-text-col">
+              <div class="ai-section-head">
+                <span class="ai-meta-pill">SKILL · 01</span>
+                <div class="ai-title-capsule" id="aiSkillTitle" onclick="focusAiSide('skill')">天眼查数据爬取SKILL</div>
+              </div>
+              <div class="ai-text-card">
+                <div class="ai-point active" onclick="highlightPoint(this)"><strong>• 背景：</strong>论文需按多类条件统计上万条区域企业，人工点选耗时数周、口径易错，零编程基础难自写脚本。</div>
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>把取数流程做成 WorkBuddy 技能，由 Agent 自动批量查询填表，无需 Python 或反复操作页面。</div>
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>条件整理为 Excel 配置；针对天眼查反爬，用 AI 驱动真实浏览器模拟人工登录查询，支持断点续跑、写表与全量校验。</div>
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 价值：</strong>数周工作缩至几十分钟，上万条数据零误差，换条件表可复用，也可分发。</div>
+              </div>
             </div>
-            <div class="ai-title-capsule" id="aiLeftTitle" onclick="focusAiProject('left')">天眼查数据爬取SKILL</div>
-          </div>
-
-          <div class="ai-showcase-center">
-            <div class="ai-shot-card landscape" id="aiShot2" onclick="openLightbox('phone2.jpg', '小红书种草 SEO 词资产管家Demo')">
-              <img src="phone2.jpg" alt="小红书种草 SEO 词资产管家Demo" loading="lazy" decoding="async" />
-              <span class="ai-shot-chip">SEO 词资产管家 · 点击放大</span>
-            </div>
-            <div class="ai-shot-card portrait" id="aiShot1" onclick="openLightbox('phone1.jpg', '天眼查数据爬取SKILL')">
-              <img src="phone1.jpg" alt="天眼查数据爬取SKILL" loading="lazy" decoding="async" />
-              <span class="ai-shot-chip">天眼查取数面板 · 点击放大</span>
+            <div class="ai-media-box" id="aiSkillMedia" onclick="openLightbox('phone1.png', '天眼查数据爬取SKILL')">
+              <img src="phone1.png" alt="天眼查数据爬取SKILL" decoding="async" data-fallback="phone1.jpg" onerror="handleAiImgError(this)" />
+              <span class="ai-media-badge">点击放大</span>
             </div>
           </div>
 
-          <div class="ai-col" id="aiRightCol">
-            <span class="ai-meta-pill">GROWTH WORKFLOW · 02</span>
-            <div class="ai-title-capsule" id="aiRightTitle" onclick="focusAiProject('right')">小红书种草 SEO 词资产管家Demo</div>
-            <div class="ai-text-card">
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
-              <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
+          <!-- 中间竖线 + 流光脉冲 -->
+          <div class="ai-center-divider">
+            <div class="ai-divider-pulse"></div>
+          </div>
+
+          <!-- 右半区：Demo 项目（分2排：上文字、下图片） -->
+          <div class="ai-right-demo" id="aiDemoBlock">
+            <div class="ai-demo-top-row">
+              <div class="ai-section-head">
+                <span class="ai-meta-pill">DEMO · 02</span>
+                <div class="ai-title-capsule" id="aiDemoTitle" onclick="focusAiSide('demo')">小红书种草 SEO 词资产管家Demo</div>
+              </div>
+              <div class="ai-text-card ai-demo-points-grid">
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 背景：</strong>解决中小商家不会挖词/埋词，灵犀/飞瓜/通用大模型等只针对笔记而非商品进行修改的痛点。</div>
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 目标：</strong>针对商品从商品/笔记/评论挖掘 SEO 词，静态规则+动态反馈持续校准、越用越准的词优化系统。</div>
+                <div class="ai-point" onclick="highlightPoint(this)"><strong>• 内容：</strong>商品建档-生成词-发布笔记-丰富词-词体检/AI 改写-笔记反馈回流-词动态评分与聚光/笔记建议。</div>
+              </div>
+            </div>
+            <div class="ai-media-box" id="aiDemoMedia" onclick="openLightbox('phone2.png', '小红书种草 SEO 词资产管家Demo')">
+              <img src="phone2.png" alt="小红书种草 SEO 词资产管家Demo" decoding="async" data-fallback="phone2.jpg" onerror="handleAiImgError(this)" />
+              <span class="ai-media-badge">点击放大</span>
             </div>
           </div>
         </div>
@@ -1089,28 +1149,28 @@
             <div class="hobby-grid">
               <div class="hobby-card glass-card">
                 <div class="carousel" id="drawCarousel">
-                  <img src="draw1.jpg" class="active" loading="lazy" decoding="async" />
-                  <img src="draw2.jpg" loading="lazy" decoding="async" />
-                  <img src="draw3.jpg" loading="lazy" decoding="async" />
-                  <img src="draw4.jpg" loading="lazy" decoding="async" />
+                  <img src="draw1.jpg" class="active" decoding="async" />
+                  <img src="draw2.jpg" decoding="async" />
+                  <img src="draw3.jpg" decoding="async" />
+                  <img src="draw4.jpg" decoding="async" />
                 </div>
                 <div class="hobby-title">绘画</div>
               </div>
               <div class="hobby-card glass-card">
                 <div class="carousel" id="photoCarousel">
-                  <img src="photo1.jpg" class="active" loading="lazy" decoding="async" />
-                  <img src="photo2.jpg" loading="lazy" decoding="async" />
-                  <img src="photo3.jpg" loading="lazy" decoding="async" />
-                  <img src="photo4.jpg" loading="lazy" decoding="async" />
+                  <img src="photo1.jpg" class="active" decoding="async" />
+                  <img src="photo2.jpg" decoding="async" />
+                  <img src="photo3.jpg" decoding="async" />
+                  <img src="photo4.jpg" decoding="async" />
                 </div>
                 <div class="hobby-title">拍照</div>
               </div>
               <div class="hobby-card glass-card">
-                <div class="carousel"><img src="yoga.jpg" class="active" loading="lazy" decoding="async" /></div>
+                <div class="carousel"><img src="yoga.jpg" class="active" decoding="async" /></div>
                 <div class="hobby-title">瑜伽</div>
               </div>
               <div class="hobby-card glass-card">
-                <div class="carousel"><img src="tabletennis.jpg" class="active" loading="lazy" decoding="async" /></div>
+                <div class="carousel"><img src="tabletennis.jpg" class="active" decoding="async" /></div>
                 <div class="hobby-title">羽毛球</div>
               </div>
             </div>
@@ -1176,6 +1236,14 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
+    // phone1.png / phone2.png 失败时自动尝试同名 .jpg 兜底
+    function handleAiImgError(img) {
+      if (!img.dataset.triedFallback && img.dataset.fallback) {
+        img.dataset.triedFallback = '1';
+        img.src = img.dataset.fallback;
+      }
+    }
+
     // 卡片微光扫过 + 美工作品视差
     document.addEventListener('mousemove', (e) => {
       const card = e.target.closest('.glass-card');
@@ -1213,11 +1281,6 @@
       navIndicator.style.transform = `translateX(${active.offsetLeft - 6}px)`;
     }
 
-    function loadSectionImages(index) {
-      if (!sections[index]) return;
-      sections[index].querySelectorAll('img[loading="lazy"]').forEach(img => img.loading = 'eager');
-    }
-
     function updateSlide() {
       slider.style.transform = `translateX(-${currentSlide * BASE_WIDTH}px)`;
       prevBtn.classList.toggle('disabled', currentSlide === 0);
@@ -1228,9 +1291,6 @@
       topProgressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
 
       syncNavIndicator();
-      loadSectionImages(currentSlide);
-      if (currentSlide + 1 < totalSlides) loadSectionImages(currentSlide + 1);
-      if (currentSlide - 1 >= 0) loadSectionImages(currentSlide - 1);
     }
 
     function goToSlide(index) { currentSlide = Math.max(0, Math.min(totalSlides - 1, index)); updateSlide(); }
@@ -1243,23 +1303,23 @@
       if (e.key === 'ArrowLeft') prevSlide();
     });
 
-    // AI 运用交互
+    // AI 运用左右联动聚焦
     let activeAiSide = null;
-    function focusAiProject(side) {
-      const leftCol = document.getElementById('aiLeftCol');
-      const rightCol = document.getElementById('aiRightCol');
-      const leftTitle = document.getElementById('aiLeftTitle');
-      const rightTitle = document.getElementById('aiRightTitle');
-      const shot1 = document.getElementById('aiShot1');
-      const shot2 = document.getElementById('aiShot2');
+    function focusAiSide(side) {
+      const skillBlock = document.getElementById('aiSkillBlock');
+      const demoBlock = document.getElementById('aiDemoBlock');
+      const skillTitle = document.getElementById('aiSkillTitle');
+      const demoTitle = document.getElementById('aiDemoTitle');
+      const skillMedia = document.getElementById('aiSkillMedia');
+      const demoMedia = document.getElementById('aiDemoMedia');
 
       activeAiSide = activeAiSide === side ? null : side;
-      leftCol.classList.toggle('dimmed', activeAiSide === 'right');
-      rightCol.classList.toggle('dimmed', activeAiSide === 'left');
-      leftTitle.classList.toggle('active', activeAiSide === 'left');
-      rightTitle.classList.toggle('active', activeAiSide === 'right');
-      shot1.classList.toggle('active', activeAiSide === 'left');
-      shot2.classList.toggle('active', activeAiSide === 'right');
+      skillBlock.classList.toggle('dimmed', activeAiSide === 'demo');
+      demoBlock.classList.toggle('dimmed', activeAiSide === 'skill');
+      skillTitle.classList.toggle('active', activeAiSide === 'skill');
+      demoTitle.classList.toggle('active', activeAiSide === 'demo');
+      skillMedia.classList.toggle('active', activeAiSide === 'skill');
+      demoMedia.classList.toggle('active', activeAiSide === 'demo');
     }
 
     function highlightPoint(el) {
@@ -1311,7 +1371,7 @@
         tile.style.setProperty('--r', `${cfg.r}deg`);
         tile.style.setProperty('--sk', `${cfg.sk}deg`);
         tile.style.setProperty('--z', cfg.z);
-        tile.innerHTML = `<img src="p${num}.jpg" alt="美工作品" loading="lazy" decoding="async" />`;
+        tile.innerHTML = `<img src="p${num}.jpg" alt="美工作品" decoding="async" />`;
         tile.onclick = () => openDesignGallery(idx);
         stage.appendChild(tile);
       });
@@ -1332,7 +1392,11 @@
       galleryIndex = -1;
       document.getElementById('lightboxPrev').style.display = 'none';
       document.getElementById('lightboxNext').style.display = 'none';
-      document.getElementById('lightboxImg').src = src;
+      const img = document.getElementById('lightboxImg');
+      img.dataset.triedFallback = '';
+      img.dataset.fallback = src.endsWith('.png') ? src.replace('.png', '.jpg') : '';
+      img.onerror = function() { handleAiImgError(this); };
+      img.src = src;
       document.getElementById('lightboxCaption').textContent = caption || '';
       document.getElementById('imgLightbox').classList.add('open');
     }
@@ -1341,7 +1405,9 @@
       const num = galleryIndex + 1;
       document.getElementById('lightboxPrev').style.display = 'inline-block';
       document.getElementById('lightboxNext').style.display = 'inline-block';
-      document.getElementById('lightboxImg').src = `p${num}.jpg`;
+      const img = document.getElementById('lightboxImg');
+      img.onerror = null;
+      img.src = `p${num}.jpg`;
       document.getElementById('lightboxCaption').textContent = `美工作品 (${num} / 21)`;
       document.getElementById('imgLightbox').classList.add('open');
     }
